@@ -2,28 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>The Warband Codex — King Saleh's Knights · Call of Dragons Alliance Guide</title>
+<title>The Warband Codex — King Saleh's Knights · DW乂 Death Family · Call of Dragons</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700;900&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --void:#0e0a17; --panel:#1c1428; --panel-2:#241b33;
-    --parchment:#f1e6c8; --parchment-dim:#cbbf9e;
+    --void:#150a0e; --panel:#261419; --panel-2:#311a21;
+    --parchment:#f1e6c8; --parchment-dim:#cbb59f;
     --gold:#d8b04a; --gold-bright:#f3d078;
-    --ember:#e8622c; --frost:#5fd0e8; --emerald:#3f9e78; --blood:#a5303f;
+    --ember:#e0433f; --frost:#5fd0e8; --emerald:#3f9e78; --blood:#c22a3d;
     --violet:#9d6ae8;
-    --line:#3a2d4d; --shadow: 0 10px 30px rgba(0,0,0,0.55);
+    --line:#4b2731; --shadow: 0 10px 30px rgba(0,0,0,0.55);
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   html,body{margin:0;padding:0;}
   body{
     background:
-      radial-gradient(ellipse 900px 500px at 15% -5%, rgba(232,98,44,0.16), transparent 60%),
-      radial-gradient(ellipse 900px 600px at 85% 10%, rgba(95,208,232,0.13), transparent 55%),
-      radial-gradient(ellipse 1200px 800px at 50% 100%, rgba(63,158,120,0.08), transparent 60%),
+      radial-gradient(ellipse 900px 500px at 15% -5%, rgba(194,42,61,0.20), transparent 60%),
+      radial-gradient(ellipse 900px 600px at 85% 10%, rgba(95,208,232,0.10), transparent 55%),
+      radial-gradient(ellipse 1200px 800px at 50% 100%, rgba(216,176,74,0.07), transparent 60%),
       var(--void);
     color:var(--parchment);
     font-family:'Spectral', Georgia, serif;
@@ -37,7 +37,7 @@
   /* ---------- Header ---------- */
   .topbar{
     position:sticky; top:0; z-index:60;
-    background:linear-gradient(180deg, rgba(14,10,23,0.97), rgba(14,10,23,0.92));
+    background:linear-gradient(180deg, rgba(21,10,14,0.97), rgba(21,10,14,0.92));
     border-bottom:1px solid var(--line);
     backdrop-filter:blur(6px);
     padding:10px 14px 0;
@@ -45,15 +45,14 @@
   .topbar-row{display:flex; align-items:center; gap:12px; max-width:1060px; margin:0 auto;}
   .crest{
     width:38px; height:38px; border-radius:50%; flex-shrink:0;
-    background:radial-gradient(circle at 30% 30%, var(--gold-bright), #8a6a1f);
+    background:radial-gradient(circle at 32% 28%, #e8505b, #6e0f1c);
     display:flex; align-items:center; justify-content:center;
-    font-family:'Cinzel Decorative',serif; font-weight:900; color:#1a1428; font-size:1.05rem;
-    box-shadow:0 0 12px rgba(216,176,74,0.4);
+    box-shadow:0 0 12px rgba(194,42,61,0.6);
   }
   .brand{min-width:0;}
   .brand .t{
     font-family:'Cinzel',serif; font-weight:900; font-size:1.02rem; line-height:1.15;
-    background:linear-gradient(90deg, var(--ember), var(--gold-bright) 55%, var(--frost));
+    background:linear-gradient(90deg, #ff6b74, var(--gold-bright) 55%, var(--frost));
     -webkit-background-clip:text; background-clip:text; color:transparent;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
@@ -110,13 +109,13 @@
   }
   .pagehead h2{
     margin:2px 0 4px; font-size:clamp(1.5rem,4vw,2.1rem); font-weight:900;
-    background:linear-gradient(90deg, var(--ember), var(--gold-bright) 50%, var(--frost));
+    background:linear-gradient(90deg, #ff6b74, var(--gold-bright) 50%, var(--frost));
     -webkit-background-clip:text; background-clip:text; color:transparent;
   }
   .pagehead p{margin:0; color:var(--parchment-dim); font-style:italic;}
 
   .card{
-    background:linear-gradient(180deg, rgba(36,27,51,0.92), rgba(28,20,40,0.92));
+    background:linear-gradient(180deg, rgba(49,26,33,0.92), rgba(38,20,25,0.92));
     border:1px solid var(--line); border-radius:12px;
     padding:20px 22px; margin-bottom:16px; box-shadow:var(--shadow);
   }
@@ -135,11 +134,11 @@
     margin:0 6px 8px 0; border:1px solid currentColor; vertical-align:middle;
   }
   .tag-pve{color:#9fe8c8; background:rgba(63,158,120,0.14);}
-  .tag-pvp{color:#ff8a96; background:rgba(165,48,63,0.16);}
+  .tag-pvp{color:#ff8a96; background:rgba(194,42,61,0.16);}
   .tag-ally{color:var(--gold-bright); background:rgba(216,176,74,0.12);}
   .tag-solo{color:var(--frost); background:rgba(95,208,232,0.10);}
   .tag-shop{color:#d8b0ff; background:rgba(157,106,232,0.14);}
-  .tag-new{color:#ffb08a; background:rgba(232,98,44,0.16);}
+  .tag-new{color:#ffb08a; background:rgba(224,67,63,0.16);}
 
   .tldr{
     border-left:3px solid var(--gold);
@@ -157,7 +156,7 @@
 
   .alert{
     border:1px solid var(--blood);
-    background:linear-gradient(180deg, rgba(165,48,63,0.16), rgba(165,48,63,0.06));
+    background:linear-gradient(180deg, rgba(194,42,61,0.16), rgba(194,42,61,0.06));
     border-radius:12px; padding:16px 20px; margin-bottom:16px;
   }
   .alert h4{color:#ff8a96; font-family:'Cinzel',serif; margin:0 0 8px;}
@@ -171,7 +170,7 @@
 
   /* ---------- Accordions ---------- */
   details.acc{
-    background:linear-gradient(180deg, rgba(36,27,51,0.92), rgba(28,20,40,0.92));
+    background:linear-gradient(180deg, rgba(49,26,33,0.92), rgba(38,20,25,0.92));
     border:1px solid var(--line); border-radius:12px; margin-bottom:12px; box-shadow:var(--shadow);
     overflow:hidden;
   }
@@ -241,7 +240,7 @@
     border:none; cursor:pointer; border-radius:10px; padding:12px 22px;
     font-family:'Cinzel',serif; font-weight:700; font-size:0.95rem; letter-spacing:0.03em;
   }
-  .btn-gold{background:linear-gradient(90deg, var(--ember), var(--gold-bright)); color:#1a1428;}
+  .btn-gold{background:linear-gradient(90deg, var(--ember), var(--gold-bright)); color:#1a0d11;}
   .btn-gold:hover{filter:brightness(1.1);}
   .btn-ghost{background:transparent; border:1px solid var(--line); color:var(--parchment-dim);}
   .btn-ghost:hover{border-color:var(--gold); color:var(--gold-bright);}
@@ -257,7 +256,7 @@
   .shot{position:relative; border:1px solid var(--line); border-radius:8px; overflow:hidden; aspect-ratio:1;}
   .shot img{width:100%; height:100%; object-fit:cover; display:block;}
   .shot .rm{
-    position:absolute; top:4px; right:4px; background:rgba(14,10,23,0.85); color:#ff8a96;
+    position:absolute; top:4px; right:4px; background:rgba(21,10,14,0.85); color:#ff8a96;
     border:1px solid var(--blood); border-radius:6px; width:22px; height:22px; cursor:pointer;
     font-size:0.75rem; line-height:1; display:flex; align-items:center; justify-content:center;
   }
@@ -326,12 +325,44 @@
   .fn-item p{margin:3px 0 0; white-space:pre-wrap; font-size:0.93rem;}
   .fn-item .fn-shots{display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;}
   .fn-item .fn-shots img{width:74px; height:74px; object-fit:cover; border-radius:6px; border:1px solid var(--line); cursor:pointer;}
-  .pend{border:1px solid var(--ember); border-radius:10px; padding:12px 14px; margin-bottom:10px; background:rgba(232,98,44,0.06);}
+  .pend{border:1px solid var(--ember); border-radius:10px; padding:12px 14px; margin-bottom:10px; background:rgba(224,67,63,0.06);}
   .suggestion{border:1px solid var(--line); border-left:3px solid var(--violet); border-radius:10px; padding:14px 16px; margin-bottom:12px; background:rgba(0,0,0,0.22);}
   .suggestion .meta{font-family:'Spectral SC',serif; font-size:0.7rem; letter-spacing:0.07em; text-transform:uppercase; color:#d8b0ff; margin-bottom:6px;}
   .suggestion p{margin:0; white-space:pre-wrap;}
-  .bounty{border:1px dashed var(--ember); border-radius:10px; padding:12px 16px; margin-bottom:10px; background:rgba(232,98,44,0.07);}
+  .bounty{border:1px dashed var(--ember); border-radius:10px; padding:12px 16px; margin-bottom:10px; background:rgba(224,67,63,0.07);}
   .bounty b{color:#ffb08a; font-family:'Cinzel',serif;}
+
+  /* ---------- Alliance board posts ---------- */
+  .post .byline{display:flex; align-items:center; gap:11px; margin-bottom:12px;}
+  .post .sigil{
+    width:36px; height:36px; border-radius:50%; flex-shrink:0;
+    background:radial-gradient(circle at 30% 30%, var(--frost), #1c4e63);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cinzel',serif; font-weight:900; color:#eaf9ff; font-size:0.78rem;
+  }
+  .post .sigil.red{background:radial-gradient(circle at 30% 30%, #ff6b74, #6e0f1c); color:#fff;}
+  .post .who{font-family:'Cinzel',serif; font-weight:700; color:var(--gold-bright); font-size:0.95rem; line-height:1.2;}
+  .post .when{font-size:0.7rem; color:var(--parchment-dim); font-family:'Spectral SC',serif; letter-spacing:0.08em; text-transform:uppercase;}
+  .post blockquote{
+    margin:10px 0; padding:10px 14px; border-left:3px solid var(--blood);
+    background:rgba(194,42,61,0.08); border-radius:0 10px 10px 0; font-style:italic;
+  }
+  .codechip{
+    display:inline-block; font-family:'Courier New',monospace; font-weight:700; font-size:0.88rem;
+    border:1px dashed var(--gold); border-radius:8px; padding:5px 12px; margin:4px 6px 4px 0;
+    cursor:pointer; background:rgba(216,176,74,0.08); color:var(--gold-bright); user-select:none;
+  }
+  .codechip:hover{background:rgba(216,176,74,0.2);}
+  .linkrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+  .linkbtn{
+    display:inline-block; border:1px solid var(--line); border-radius:999px; padding:7px 16px;
+    font-size:0.88rem; text-decoration:none; color:var(--frost); background:rgba(0,0,0,0.25);
+  }
+  .linkbtn:hover{border-color:var(--frost); background:rgba(95,208,232,0.08);}
+  .mottoline{
+    text-align:center; font-family:'Cinzel',serif; color:#ff8a96; letter-spacing:0.2em;
+    text-transform:uppercase; font-size:0.78rem; margin:6px 0 12px;
+  }
 
   .toast{
     position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(80px);
@@ -359,10 +390,18 @@
 
 <header class="topbar">
   <div class="topbar-row">
-    <div class="crest">K</div>
+    <div class="crest" title="[DSWK] King Saleh's Knights">
+      <svg viewBox="0 0 40 40" width="26" height="26" aria-hidden="true">
+        <g stroke="#fff" stroke-width="4" stroke-linecap="round">
+          <line x1="11" y1="6" x2="17" y2="34"/>
+          <line x1="21" y1="4" x2="27" y2="32"/>
+          <line x1="31" y1="7" x2="35" y2="29"/>
+        </g>
+      </svg>
+    </div>
     <div class="brand">
       <div class="t">The Warband Codex</div>
-      <div class="s">King Saleh's Knights · Call of Dragons</div>
+      <div class="s">King Saleh's Knights · DW乂 Death Family</div>
     </div>
     <div class="searchwrap">
       <span class="mag">🔍</span>
@@ -378,6 +417,7 @@
     <button class="tabbtn" data-tab="daily"><span class="ic">🕯️</span>Daily</button>
     <button class="tabbtn" data-tab="growth"><span class="ic">🌿</span>Growth</button>
     <button class="tabbtn" data-tab="war"><span class="ic">🛡️</span>War Room</button>
+    <button class="tabbtn" data-tab="alliance"><span class="ic">📯</span>Alliance</button>
     <button class="tabbtn" data-tab="contribute"><span class="ic">✍️</span>Contribute</button>
   </nav>
 </header>
@@ -389,7 +429,8 @@
   <div class="pagehead">
     <div class="kicker">✦ The Great Hall ✦</div>
     <h2>Welcome, Knight of King Saleh</h2>
-    <p>The complete, living battle-manual of our alliance — tuned to <em>your</em> account.</p>
+    <p>The complete, living battle-manual of the DW乂 Death Family's own Knights — tuned to <em>your</em> account.</p>
+    <p class="mottoline" style="text-align:left; margin-top:8px;">— Long Live The Death Family —</p>
   </div>
 
   <div class="goodbox">
@@ -411,6 +452,7 @@
       <li><strong>⚔️ Heroes</strong> — pairings, skill order, talents, artifacts, war pets.</li>
       <li><strong>🕯️ Daily</strong> — the 15-minute ritual that separates top players from tourists.</li>
       <li><strong>🛡️ War Room</strong> — alliance doctrine: rallies, shields, behemoths, territory.</li>
+      <li><strong>📯 Alliance</strong> — the Family board: decrees, gift codes, comms links and meta calls from our own officers, each credited to its author.</li>
       <li><strong>✍️ Contribute</strong> — veterans: add your knowledge. The codex grows with the warband.</li>
     </ul>
     <p style="font-size:0.88rem; color:var(--parchment-dim);"><em>Privacy note: your profile and screenshots stay inside this open page — nothing is uploaded unless you choose to send it. The one exception: tips you submit in ✍️ Contribute go to the warband's shared board (visible to the alliance once an officer approves them).</em></p>
@@ -448,7 +490,7 @@
 
   <div class="card" data-s="update version songs of arcadia patch">
     <h4>🗞️ Codex edition</h4>
-    <p>Written for <strong>Call of Dragons v1.0.32 “Songs of Arcadia”</strong> (August 2026), Season 1 servers, Gen-1 hero pool. Sources cross-checked: AllClash, COD.Guide, Call of Dragons Guides, Theria Games, official patch notes, and creator videos. Spot something outdated? <a href="#" onclick="showTab('contribute');return false;">Report it in Contribute</a> — this is a living document.</p>
+    <p>Written for <strong>Call of Dragons v1.0.32 “Songs of Arcadia”</strong> (August 2026), Season 1 servers, Gen-1 hero pool. Sources cross-checked: AllClash, COD.Guide, Call of Dragons Guides, Theria Games, official patch notes, and creator videos. <strong>v1.1</strong> adds the 📯 Alliance board — officer posts mirrored from in-game mail, credited to their authors — and the Death Family colors. Spot something outdated? <a href="#" onclick="showTab('contribute');return false;">Report it in Contribute</a> — this is a living document.</p>
   </div>
 </section>
 
@@ -848,7 +890,7 @@
     </ul>
   </div>
 
-  <div class="card" data-s="war pets capture warrants affection attributes skills faedrake rerolls">
+  <div class="card" data-s="war pets capture warrants affection attributes skills faedrake rerolls sand lizard">
     <h4>🐾 War Pets in five steps</h4>
     <ol>
       <li><strong>Capture daily:</strong> map search → Beasts tab → defeat → Capture (costs 1 Warrant; 2/day free, <strong>5/day with the Administrative Excellence policy — take it</strong>). Deeper map zones roll higher rarity.</li>
@@ -857,6 +899,7 @@
       <li><strong>Skills:</strong> only <strong>3 skills per attribute type work</strong> — extras do nothing. Teach the signature line first (Faedrake: the Painbloom line — it stacks damage every time your heroes land Scorch/Freeze).</li>
       <li><strong>Rerolls (Regeneration Potions)</strong> randomize skills AND rarity — a slot machine. Reroll spare captures chasing a god-roll; <em>never</em> your equipped pet. Potions: VIP/HM shop (~40 gems) and Merit shop.</li>
     </ol>
+    <div class="tldr"><b>🦎 Our alliance meta call</b>TaTiTheGoat's board post crowns the <strong>Sand Lizard</strong> healing build for every troop type — stats, skills and reasoning are on the <a href="#" onclick="showTab('alliance');return false;">📯 Alliance board</a>.</div>
   </div>
 </section>
 
@@ -1007,10 +1050,94 @@
     <h4>🗣️ Communication</h4>
     <ul>
       <li>War pins and rally calls outrank everything in this codex — <strong>officers' live calls are law.</strong></li>
+      <li>Our comms hubs (Discord, WhatsApp, Telegram and more) are pinned on the <a href="#" onclick="showTab('alliance');return false;">📯 Alliance board</a> — join at least one.</li>
       <li>Stuck, broke, or confused? Ask in alliance chat. The only wrong question is the one that costs us a rally because you guessed.</li>
       <li>Got knowledge? Feed the codex in <a href="#" onclick="showTab('contribute');return false;">✍️ Contribute</a>.</li>
     </ul>
   </div>
+</section>
+
+<!-- ================= ALLIANCE BOARD ================= -->
+<section class="tab" id="tab-alliance">
+  <div class="pagehead">
+    <div class="kicker">✦ The Family Board ✦</div>
+    <h2>Alliance Decrees &amp; Posts</h2>
+    <p>Word from our own officers — mirrored from in-game mail, credited to those who wrote it.</p>
+  </div>
+
+  <div class="card" data-s="alliance overview death family dswk king saleh knights dustotter forgotten lands motto">
+    <h4>🩸 [DSWK] King Saleh's Knights · part of the DW乂 Death Family</h4>
+    <div class="statline">
+      <span class="chip">Leader <b>DW乂 Dustotter</b></span>
+      <span class="chip">Power <b>147.7M</b></span>
+      <span class="chip">Knights <b>116 / 116</b></span>
+      <span class="chip">Territories <b>22</b></span>
+      <span class="chip">Alliance Gifts <b>Lv 15</b></span>
+      <span class="chip">Region <b>Forgotten Lands</b></span>
+    </div>
+    <p class="mottoline">— Long Live The Death Family —</p>
+    <p style="font-size:0.9rem; color:var(--parchment-dim);">The posts below are transcribed from alliance mail so nothing gets buried in the in-game inbox — full credit to the officers who wrote them. Spot an expired code or a dead link? Flag it in <a href="#" onclick="showTab('contribute');return false;">✍️ Contribute</a>.</p>
+  </div>
+
+  <div class="card post" data-s="sand glizzie meta war pet sand lizard tatithegoat stone aura tranquility divine blessing healing build">
+    <div class="byline">
+      <div class="sigil red">TT</div>
+      <div><div class="who">[DSWK] TaTiTheGoat</div><div class="when">To all alliance members · 13 Aug 2026, 18:58</div></div>
+    </div>
+    <h4 style="margin-top:0;">🦎 "Sand Glizzie meta" — the war-pet call</h4>
+    <p>With war pets arriving on our server, TaTi's answer to "which pet, which skills?" is simple: <strong>the Sand Lizard</strong>. Used right, it's extremely good, providing a ton of healing.</p>
+    <h5>Stats that matter</h5>
+    <p><strong>Intelligence, Luck, Agility, Strength and Spirit</strong> — it's crucial to have at least some of these rolled high. You don't need all of them at S-grade though; in TaTi's words, "that's for the whales :D".</p>
+    <h5>The skill build</h5>
+    <p><strong>Stone Aura · Advanced Stone Aura · Tranquility · Divine Blessing · Great Care · Outbursts of Rage · Pure Strength · Interruption</strong></p>
+    <p>The build centers on healing great amounts of troops while in combat — and it works on <strong>every troop type</strong>.</p>
+    <div class="tldr"><b>Codex note</b>This slots straight into the 🐾 War Pets doctrine (⚔️ Heroes tab): hidden stat grades multiply pet skills, so capture daily, check the grades on the stats above before investing, and reroll spare captures — never your equipped lizard.</div>
+  </div>
+
+  <div class="card post" data-s="gift codes giftcode vutai codvip sssvip league2026 redeem settings">
+    <div class="byline">
+      <div class="sigil">VT</div>
+      <div><div class="who">DW乂 VuTai</div><div class="when">Alliance decree · 8 Aug 2026, 20:01</div></div>
+    </div>
+    <h4 style="margin-top:0;">🎁 Gift codes</h4>
+    <p>As posted: <code>CODVIP6666-8888-9999</code> · <code>SSSVIP6666-7777-8888</code> · <code>LEAGUE2026</code>. Read each line as one code per prefix + number. Tap a chip to copy it:</p>
+    <p style="margin-bottom:4px;">
+      <span class="codechip" onclick="copyCode(this)">CODVIP6666</span><span class="codechip" onclick="copyCode(this)">CODVIP8888</span><span class="codechip" onclick="copyCode(this)">CODVIP9999</span>
+      <span class="codechip" onclick="copyCode(this)">SSSVIP6666</span><span class="codechip" onclick="copyCode(this)">SSSVIP7777</span><span class="codechip" onclick="copyCode(this)">SSSVIP8888</span>
+      <span class="codechip" onclick="copyCode(this)">LEAGUE2026</span>
+    </p>
+    <h5>How to redeem</h5>
+    <p>Tap your avatar → <strong>Settings → Gift Code</strong> → paste → claim. Codes expire without warning, so redeem the day you see them. If a split code doesn't take, try the full line exactly as written in the mail.</p>
+  </div>
+
+  <div class="card post" data-s="join comms discord whatsapp telegram element roblox dustotter links">
+    <div class="byline">
+      <div class="sigil">DU</div>
+      <div><div class="who">DW乂 Dustotter</div><div class="when">Alliance decree · 10 Aug 2026, 12:48</div></div>
+    </div>
+    <h4 style="margin-top:0;">📣 "Join" — the Family's comms</h4>
+    <blockquote>When we are getting cooked in wars and other special events, it's very important that I can tell you when I need your help here on this game.</blockquote>
+    <p>Join at least one of these — <strong>we are stronger when we are together</strong>:</p>
+    <div class="linkrow">
+      <a class="linkbtn" href="https://discord.gg/X7sHQbPSZ8" target="_blank" rel="noopener">💬 Discord</a>
+      <a class="linkbtn" href="https://tinyurl.com/wa1mi" target="_blank" rel="noopener">🟢 WhatsApp</a>
+      <a class="linkbtn" href="https://t.me/DeathFamilyCOD" target="_blank" rel="noopener">✈️ Telegram</a>
+      <a class="linkbtn" href="https://bio.link/dnw" target="_blank" rel="noopener">🎮 Roblox</a>
+      <a class="linkbtn" href="https://bio.link/dnw" target="_blank" rel="noopener">🔐 Element</a>
+    </div>
+    <p style="font-size:0.85rem; color:var(--parchment-dim); margin-top:12px;">War pins in these channels outrank everything in this codex — officers' live calls are law.</p>
+  </div>
+
+  <div class="card post" data-s="achievements coordinates vutai x429 y342 map pin">
+    <div class="byline">
+      <div class="sigil">VT</div>
+      <div><div class="who">DW乂 VuTai</div><div class="when">Alliance decree · 8 Aug 2026</div></div>
+    </div>
+    <h4 style="margin-top:0;">📍 "Achievements" — pinned coordinates</h4>
+    <p>Two achievements at <strong>X:429 Y:342</strong>. Open the full decree in the in-game Alliance mail for the details before you march.</p>
+  </div>
+
+  <div class="bounty"><b>📜 Missing decrees:</b> VuTai's <em>City Hall Level Requirements</em> table and Dustotter's <em>UTC</em> decree only exist in-game right now. Got the full text? Drop it in <a href="#" onclick="showTab('contribute');return false;">✍️ Contribute</a> and it gets engraved here — with your name on the assist.</div>
 </section>
 
 <!-- ================= CONTRIBUTE ================= -->
@@ -1027,6 +1154,7 @@
     <div class="bounty"><b>Elite behemoth comps that worked on OUR server:</b> exact rally line-ups, who tanked, what wiped runs.</div>
     <div class="bounty"><b>Strongest Lord battle-stage tactics:</b> target types that paid best, shield timings, merit farming routes.</div>
     <div class="bounty"><b>Spending receipts:</b> which packs actually felt worth it at your budget level.</div>
+    <div class="bounty"><b>Alliance board decrees:</b> the full text of VuTai's City Hall requirements and Dustotter's UTC decree.</div>
   </div>
 
   <div class="card">
@@ -1046,6 +1174,7 @@
       <option>Daily ritual</option>
       <option>Growth &amp; spending</option>
       <option>War Room / doctrine</option>
+      <option>Alliance board</option>
       <option>Something new — add a section</option>
     </select>
     <label class="f">Your contribution</label>
@@ -1106,8 +1235,9 @@
 </div><!-- /wrap -->
 
 <footer id="codexfooter">
-  <strong style="font-family:'Cinzel',serif; color:var(--gold-bright);">The Warband Codex</strong> · curated by Nick for King Saleh's Knights · v1.0 — August 2026<br>
-  <span class="srclist">Cross-checked sources: AllClash (tier list & pairings, Gen 1–6) · COD.Guide (events, behemoths, F2P, Dragon Trail, Trial of Light) · CallofDragonsGuides.com (Aug 2026 tier list, Strongest Lord, patch 1.0.32) · Theria Games (behemoth mechanics) · official patch notes · YouTube creator guides (behemoth raid series, Dragon Trail &amp; Trial of Light breakdowns).</span><br><br>
+  <strong style="font-family:'Cinzel',serif; color:var(--gold-bright);">The Warband Codex</strong> · curated by Nick for King Saleh's Knights · v1.1 — August 2026<br>
+  <span style="font-family:'Cinzel',serif; color:#ff8a96; letter-spacing:0.15em; text-transform:uppercase; font-size:0.78rem;">Long Live The Death Family</span><br>
+  <span class="srclist">Alliance board posts credited to their authors: TaTiTheGoat, VuTai &amp; Dustotter. Cross-checked sources: AllClash (tier list & pairings, Gen 1–6) · COD.Guide (events, behemoths, F2P, Dragon Trail, Trial of Light) · CallofDragonsGuides.com (Aug 2026 tier list, Strongest Lord, patch 1.0.32) · Theria Games (behemoth mechanics) · official patch notes · YouTube creator guides (behemoth raid series, Dragon Trail &amp; Trial of Light breakdowns).</span><br><br>
   <em>Master this codex and the leaderboard isn't a hope — it's a schedule.</em>
 </footer>
 
@@ -1468,6 +1598,14 @@ function mailProfile(){
     '&body='+encodeURIComponent(body);
 }
 
+/* ---------- gift codes ---------- */
+function copyCode(el){
+  var c=el.textContent.trim();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(c).then(function(){ toast('📋 '+c+' copied — redeem in Settings → Gift Code'); },function(){ fallbackCopy(c); });
+  } else fallbackCopy(c);
+}
+
 /* ---------- contributions ---------- */
 function addSuggestion(){
   var txt=$('c_text').value.trim();
@@ -1509,7 +1647,7 @@ function copySuggestions(){
 }
 function fallbackCopy(t){
   var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta);
-  ta.select(); try{ document.execCommand('copy'); toast('📋 Copied — paste it to Nick'); }catch(e){ toast('Copy failed — use Download instead'); }
+  ta.select(); try{ document.execCommand('copy'); toast('📋 Copied'); }catch(e){ toast('Copy failed — use Download instead'); }
   ta.remove();
 }
 function mailSuggestions(){
@@ -1526,7 +1664,7 @@ function downloadSuggestions(){
 /* ---------- search ---------- */
 var searchIndex=[];
 (function buildIndex(){
-  var tabNames={home:'🏰 Hall',plan:'📜 My Plan',events:'🐉 Events',heroes:'⚔️ Heroes',daily:'🕯️ Daily',growth:'🌿 Growth',war:'🛡️ War Room',contribute:'✍️ Contribute'};
+  var tabNames={home:'🏰 Hall',plan:'📜 My Plan',events:'🐉 Events',heroes:'⚔️ Heroes',daily:'🕯️ Daily',growth:'🌿 Growth',war:'🛡️ War Room',alliance:'📯 Alliance',contribute:'✍️ Contribute'};
   document.querySelectorAll('section.tab').forEach(function(sec){
     var tab=sec.id.replace('tab-','');
     sec.querySelectorAll('.card[data-s], details.acc[data-s]').forEach(function(el){
@@ -1574,7 +1712,8 @@ var SECTION_TARGETS={
   'Behemoth Raids':'acc-behemoth-raids','Dragon Trail':'acc-dragon-trail',
   'Trial of Light':'acc-trial-of-light','Strongest Lord':'acc-strongest-lord',
   'Recurring events':'acc-recurring','Heroes & pairings':'tab-heroes',
-  'Daily ritual':'tab-daily','Growth & spending':'tab-growth','War Room / doctrine':'tab-war'
+  'Daily ritual':'tab-daily','Growth & spending':'tab-growth','War Room / doctrine':'tab-war',
+  'Alliance board':'tab-alliance'
 };
 function loadScript(src){
   return new Promise(function(res,rej){
@@ -1696,7 +1835,7 @@ function rejectTip(id){
 }
 function showBig(src){
   var o=document.createElement('div');
-  o.style.cssText='position:fixed;inset:0;background:rgba(14,10,23,0.93);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out;';
+  o.style.cssText='position:fixed;inset:0;background:rgba(21,10,14,0.93);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out;';
   o.innerHTML='<img src="'+src+'" style="max-width:100%;max-height:100%;border-radius:10px;border:1px solid var(--gold);">';
   o.addEventListener('click', function(){ o.remove(); });
   document.body.appendChild(o);
