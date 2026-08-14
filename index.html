@@ -326,6 +326,9 @@
   .fn-item .fn-shots{display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;}
   .fn-item .fn-shots img{width:74px; height:74px; object-fit:cover; border-radius:6px; border:1px solid var(--line); cursor:pointer;}
   .pend{border:1px solid var(--ember); border-radius:10px; padding:12px 14px; margin-bottom:10px; background:rgba(224,67,63,0.06);}
+  .pend label.f{margin:10px 0 4px;}
+  .pend textarea{min-height:84px;}
+  .fn-head a{font-family:'Spectral',serif; text-transform:none; letter-spacing:0; font-size:0.82rem;}
   .suggestion{border:1px solid var(--line); border-left:3px solid var(--violet); border-radius:10px; padding:14px 16px; margin-bottom:12px; background:rgba(0,0,0,0.22);}
   .suggestion .meta{font-family:'Spectral SC',serif; font-size:0.7rem; letter-spacing:0.07em; text-transform:uppercase; color:#d8b0ff; margin-bottom:6px;}
   .suggestion p{margin:0; white-space:pre-wrap;}
@@ -517,7 +520,7 @@
 
   <div class="card" data-s="update version songs of arcadia patch">
     <h4>🗞️ Codex edition</h4>
-    <p>Written for <strong>Call of Dragons v1.0.32 “Songs of Arcadia”</strong> (August 2026), Season 1 servers, Gen-1 hero pool. Sources cross-checked: AllClash, COD.Guide, Call of Dragons Guides, Theria Games, official patch notes, and creator videos. <strong>v1.1</strong> adds the 📯 Alliance board — officer posts mirrored from in-game mail, credited to their authors — and the Death Family colors. <strong>v1.2</strong> reworks every table into stacked cards on phones, so nothing scrolls sideways anymore. <strong>v1.3</strong> switches the ✍️ Contribute board to <em>live mode</em> — tips now reach the officers automatically. Spot something outdated? <a href="#" onclick="showTab('contribute');return false;">Report it in Contribute</a> — this is a living document.</p>
+    <p>Written for <strong>Call of Dragons v1.0.32 “Songs of Arcadia”</strong> (August 2026), Season 1 servers, Gen-1 hero pool. Sources cross-checked: AllClash, COD.Guide, Call of Dragons Guides, Theria Games, official patch notes, and creator videos. <strong>v1.1</strong> adds the 📯 Alliance board — officer posts mirrored from in-game mail, credited to their authors — and the Death Family colors. <strong>v1.2</strong> reworks every table into stacked cards on phones, so nothing scrolls sideways anymore. <strong>v1.3</strong> switches the ✍️ Contribute board to <em>live mode</em> — tips now reach the officers automatically. <strong>v1.4</strong> upgrades the Officer's desk: tips can be polished and re-sorted before publishing, links become clickable, and the living board groups itself by guide section. Spot something outdated? <a href="#" onclick="showTab('contribute');return false;">Report it in Contribute</a> — this is a living document.</p>
   </div>
 </section>
 
@@ -1226,7 +1229,7 @@
   <div class="card" id="officerCard">
     <h4>🗝️ Officer's desk</h4>
     <div id="offLogin">
-      <p style="color:var(--parchment-dim); font-size:0.9rem;">Officers only — approve or reject pending tips. Members can ignore this box.</p>
+      <p style="color:var(--parchment-dim); font-size:0.9rem;">Officers only — polish, sort and publish pending tips. Members can ignore this box.</p>
       <label class="f">Officer email</label>
       <input type="text" id="offEmail" placeholder="officer@…" autocomplete="username">
       <label class="f">Password</label>
@@ -1253,7 +1256,7 @@
 
   <div class="card" data-s="how updates work editions">
     <h4>🔁 How the codex gets updated</h4>
-    <p>Two speeds. <strong>Fast:</strong> tips you submit here go to the officers; once approved they appear for the whole alliance instantly — on the living board and inside the matching guide section as <em>Knights' field notes</em>. <strong>Deep:</strong> Nick periodically bakes the best field notes into the codex text itself and ships a new edition. Your name goes on what you taught us. Reading an old edition? Ask for the latest in alliance chat.</p>
+    <p>Two speeds. <strong>Fast:</strong> tips you submit here go to the officers, who can tidy the wording and re-file the section before publishing; the approved version then appears for the whole alliance instantly — on the living board (grouped by section) and inside the matching guide section as <em>Knights' field notes</em>. <strong>Deep:</strong> Nick periodically bakes the best field notes into the codex text itself and ships a new edition. Your name goes on what you taught us. Reading an old edition? Ask for the latest in alliance chat.</p>
   </div>
 </section>
 
@@ -1262,7 +1265,7 @@
 </div><!-- /wrap -->
 
 <footer id="codexfooter">
-  <strong style="font-family:'Cinzel',serif; color:var(--gold-bright);">The Warband Codex</strong> · curated by Nick for King Saleh's Knights · v1.3 (live board) — August 2026<br>
+  <strong style="font-family:'Cinzel',serif; color:var(--gold-bright);">The Warband Codex</strong> · curated by Nick for King Saleh's Knights · v1.4 (live board) — August 2026<br>
   <span style="font-family:'Cinzel',serif; color:#ff8a96; letter-spacing:0.15em; text-transform:uppercase; font-size:0.78rem;">Long Live The Death Family</span><br>
   <span class="srclist">Alliance board posts credited to their authors: TaTiTheGoat, VuTai &amp; Dustotter. Cross-checked sources: AllClash (tier list & pairings, Gen 1–6) · COD.Guide (events, behemoths, F2P, Dragon Trail, Trial of Light) · CallofDragonsGuides.com (Aug 2026 tier list, Strongest Lord, patch 1.0.32) · Theria Games (behemoth mechanics) · official patch notes · YouTube creator guides (behemoth raid series, Dragon Trail &amp; Trial of Light breakdowns).</span><br><br>
   <em>Master this codex and the leaderboard isn't a hope — it's a schedule.</em>
@@ -1759,6 +1762,7 @@ var SECTION_TARGETS={
   'Daily ritual':'tab-daily','Growth & spending':'tab-growth','War Room / doctrine':'tab-war',
   'Alliance board':'tab-alliance'
 };
+var SECTION_LIST=Object.keys(SECTION_TARGETS).concat(['Something new — add a section']);
 function loadScript(src){
   return new Promise(function(res,rej){
     var s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej;
@@ -1781,8 +1785,8 @@ function initLive(){
       $('offPanel').style.display=u?'block':'none';
       if(u){ $('offWho').textContent=u.email; loadPending(); }
     });
-    var filt=$('liveFilter'), keys=Object.keys(SECTION_TARGETS).concat(['Something new — add a section']);
-    keys.forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=k; filt.appendChild(o); });
+    var filt=$('liveFilter');
+    SECTION_LIST.forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=k; filt.appendChild(o); });
     filt.addEventListener('change', renderLiveBoard);
     loadApproved();
   })
@@ -1799,27 +1803,84 @@ function loadApproved(){
   })
   .catch(function(){ $('liveList').innerHTML='<p style="font-style:italic;color:var(--parchment-dim);">Couldn’t reach the board — check your connection and reopen the page.</p>'; });
 }
-function tipHTML(x, actions){
+function linkify(s){ /* input must already be esc()'d */
+  return s.replace(/(https?:\/\/[^\s<]+)/g, function(u){
+    var clean=u.replace(/[),.;:!?]+$/,''), trail=u.slice(clean.length);
+    return '<a href="'+clean+'" target="_blank" rel="noopener">'+clean+'</a>'+trail;
+  });
+}
+function tidyTip(t){ /* conservative auto-clean: whitespace + first capital */
+  t=String(t||'').replace(/\r/g,'').trim();
+  t=t.replace(/[ \t]{2,}/g,' ').replace(/[ \t]*\n[ \t]*/g,'\n').replace(/\n{3,}/g,'\n\n');
+  if(t) t=t.charAt(0).toUpperCase()+t.slice(1);
+  return t;
+}
+function tipHTML(x){
   var h='<div class="fn-item"><span class="fn-by">'+esc(x.name||'Anonymous Knight')+'</span>'+
     ' <span style="font-size:0.72rem;color:var(--parchment-dim);">· '+esc(x.section||'')+
     (x.when&&x.when.toDate? ' · '+x.when.toDate().toISOString().slice(0,10):'')+'</span>'+
-    '<p>'+esc(x.text||'')+'</p>';
+    '<p>'+linkify(esc(x.text||''))+'</p>';
   if(x.shots&&x.shots.length){
     h+='<div class="fn-shots">';
     for(var i=0;i<x.shots.length;i++) h+='<img src="'+x.shots[i]+'" alt="tip screenshot" onclick="showBig(this.src)">';
     h+='</div>';
   }
-  if(actions) h+='<div class="btnrow" style="margin-top:8px;">'+
-    '<button class="btn btn-gold btn-small" onclick="approveTip(\''+x._id+'\')">✔ Approve</button>'+
+  return h+'</div>';
+}
+function pendingHTML(x){
+  var opts='';
+  SECTION_LIST.forEach(function(s){ opts+='<option'+(s===x.section?' selected':'')+'>'+esc(s)+'</option>'; });
+  var h='<div class="fn-item"><span class="fn-by">'+esc(x.name||'Anonymous Knight')+'</span>'+
+    ' <span style="font-size:0.72rem;color:var(--parchment-dim);">submitted for: '+esc(x.section||'—')+
+    (x.when&&x.when.toDate? ' · '+x.when.toDate().toISOString().slice(0,10):'')+'</span>'+
+    '<label class="f">Sort under</label><select id="ps-'+x._id+'">'+opts+'</select>'+
+    '<label class="f">Tip text — polish freely, your edit is what gets published</label>'+
+    '<textarea id="pt-'+x._id+'">'+esc(x.text||'')+'</textarea>';
+  if(x.shots&&x.shots.length){
+    h+='<div class="fn-shots">';
+    for(var i=0;i<x.shots.length;i++) h+='<img src="'+x.shots[i]+'" alt="tip screenshot" onclick="showBig(this.src)">';
+    h+='</div>';
+  }
+  h+='<div class="btnrow" style="margin-top:8px;">'+
+    '<button class="btn btn-gold btn-small" onclick="approveTip(\''+x._id+'\')">✔ Publish</button>'+
     '<button class="btn btn-ghost btn-small" onclick="rejectTip(\''+x._id+'\')">✕ Reject</button></div>';
   return h+'</div>';
 }
 function renderLiveBoard(){
   var f=$('liveFilter').value, list=LIVE.tips.filter(function(x){ return !f||x.section===f; });
   $('liveCount').textContent='('+LIVE.tips.length+' approved)';
-  $('liveList').innerHTML=list.length? list.map(function(x){return tipHTML(x,false);}).join('')
-    : '<p style="font-style:italic;color:var(--parchment-dim);">No approved tips here yet — write the first one above.</p>';
+  if(!list.length){
+    $('liveList').innerHTML='<p style="font-style:italic;color:var(--parchment-dim);">No approved tips here yet — write the first one above.</p>';
+    return;
+  }
+  var groups={}, order=SECTION_LIST.concat(['Other scrolls']);
+  list.forEach(function(x){
+    var k=SECTION_LIST.indexOf(x.section)>=0? x.section : 'Other scrolls';
+    (groups[k]=groups[k]||[]).push(x);
+  });
+  var h='';
+  order.forEach(function(k){
+    if(!groups[k]) return;
+    h+='<div class="fn-head" style="margin-top:16px;">'+esc(k)+
+       (SECTION_TARGETS[k]? ' — <a href="#" class="jumpsec" data-sec="'+esc(k)+'">view in guide ↗</a>':'')+'</div>'+
+       groups[k].map(function(x){return tipHTML(x);}).join('');
+  });
+  $('liveList').innerHTML=h;
 }
+function jumpToSection(sec){
+  var id=SECTION_TARGETS[sec]; var el=id? $(id):null; if(!el) return;
+  var host=el.tagName==='SECTION'? el : el.closest('section.tab');
+  if(host) showTab(host.id.replace('tab-',''));
+  if(el.tagName==='DETAILS') el.open=true;
+  setTimeout(function(){
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  },150);
+}
+$('liveList').addEventListener('click', function(e){
+  var a=e.target.closest('.jumpsec');
+  if(a){ e.preventDefault(); jumpToSection(a.getAttribute('data-sec')); }
+});
 function injectFieldNotes(){
   Object.keys(SECTION_TARGETS).forEach(function(sec){
     var tgt=$(SECTION_TARGETS[sec]); if(!tgt) return;
@@ -1832,7 +1893,7 @@ function injectFieldNotes(){
       else tgt.appendChild(holder);
     }
     holder.innerHTML='<div class="fn-head">🛡️ Knights’ field notes — from our own veterans</div>'+
-      tips.slice(0,12).map(function(x){return tipHTML(x,false);}).join('');
+      tips.slice(0,12).map(function(x){return tipHTML(x);}).join('');
   });
 }
 function submitLiveTip(txt){
@@ -1861,14 +1922,21 @@ function loadPending(){
     var arr=[]; qs.forEach(function(d){ var x=d.data(); x._id=d.id; arr.push(x); });
     arr.sort(function(a,b){ return tipTime(a.when)-tipTime(b.when); });
     $('pendCount').textContent='('+arr.length+')';
-    $('pendingList').innerHTML=arr.length? arr.map(function(x){return '<div class="pend">'+tipHTML(x,true)+'</div>';}).join('')
+    $('pendingList').innerHTML=arr.length? arr.map(function(x){return '<div class="pend">'+pendingHTML(x)+'</div>';}).join('')
       : '<p style="font-style:italic;color:var(--parchment-dim);">Nothing pending. The realm is at peace.</p>';
   })
   .catch(function(){ toast('Couldn’t load the pending queue'); });
 }
 function approveTip(id){
-  LIVE.db.collection('tips').doc(id).update({approved:true})
-  .then(function(){ toast('✔ Engraved into the codex'); loadPending(); loadApproved(); })
+  var sel=$('ps-'+id), ta=$('pt-'+id);
+  var upd={approved:true};
+  if(sel) upd.section=sel.value;
+  if(ta){
+    upd.text=tidyTip(ta.value);
+    if(!upd.text){ toast('Tip text is empty — write something or reject it'); return; }
+  }
+  LIVE.db.collection('tips').doc(id).update(upd)
+  .then(function(){ toast('✔ Engraved into the codex, sorted under “'+(upd.section||'its section')+'”'); loadPending(); loadApproved(); })
   .catch(function(){ toast('Approve failed'); });
 }
 function rejectTip(id){
