@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Warband Codex — King Saleh's Knights · DW乂 Death Family · Call of Dragons</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700;900&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#150a0e; --panel:#261419; --panel-2:#311a21;
+    --parchment:#f1e6c8; --parchment-dim:#cbb59f;
+    --gold:#d8b04a; --gold-bright:#f3d078;
+    --ember:#e0433f; --frost:#5fd0e8; --emerald:#3f9e78; --blood:#c22a3d;
+    --violet:#9d6ae8;
+    --line:#4b2731; --shadow: 0 10px 30px rgba(0,0,0,0.55);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -5%, rgba(194,42,61,0.20), transparent 60%),
+      radial-gradient(ellipse 900px 600px at 85% 10%, rgba(95,208,232,0.10), transparent 55%),
+      radial-gradient(ellipse 1200px 800px at 50% 100%, rgba(216,176,74,0.07), transparent 60%),
+      var(--void);
+    color:var(--parchment);
+    font-family:'Spectral', Georgia, serif;
+    line-height:1.62;
+    padding-bottom:90px;
+  }
+  h1,h2,h3{font-family:'Cinzel', serif; letter-spacing:0.02em;}
+  a{color:var(--frost);}
+  button{font-family:inherit;}
+
+  /* ---------- Header ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:60;
+    background:linear-gradient(180deg, rgba(21,10,14,0.97), rgba(21,10,14,0.92));
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(6px);
+    padding:10px 14px 0;
+  }
+  .topbar-row{display:flex; align-items:center; gap:12px; max-width:1060px; margin:0 auto;}
+  .crest{
+    width:38px; height:38px; border-radius:50%; flex-shrink:0;
+    background:radial-gradient(circle at 32% 28%, #e8505b, #6e0f1c);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 12px rgba(194,42,61,0.6);
+    position:relative; overflow:hidden;
+  }
+  .crest img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+
+  /* ---------- Portraits (hero/officer/pet avatars with monogram fallback) ---------- */
+  .hav{
+    position:relative; display:inline-flex; align-items:center; justify-content:center;
+    width:22px; height:22px; border-radius:50%; overflow:hidden; flex-shrink:0;
+    vertical-align:-5px; margin-right:6px;
+    background:radial-gradient(circle at 30% 30%, #8a6b2f, #3c2b12); border:1px solid var(--gold);
+  }
+  .hav b{font-family:'Cinzel',serif; font-size:0.52rem; color:var(--gold-bright); line-height:1; letter-spacing:0;}
+  .hav.ep{border-color:var(--violet); background:radial-gradient(circle at 30% 30%, #6b4b8f, #2b1c3c);}
+  .hav.ep b{color:#d8b0ff;}
+  .hav.lg{width:34px; height:34px; vertical-align:-10px;}
+  .hav.lg b{font-size:0.72rem;}
+  .hav img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+  .post .sigil{position:relative; overflow:hidden;}
+  .post .sigil img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+  .brand{min-width:0;}
+  .brand .t{
+    font-family:'Cinzel',serif; font-weight:900; font-size:1.02rem; line-height:1.15;
+    background:linear-gradient(90deg, #ff6b74, var(--gold-bright) 55%, var(--frost));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .brand .s{font-size:0.68rem; color:var(--parchment-dim); font-family:'Spectral SC',serif; letter-spacing:0.14em; text-transform:uppercase;}
+  .searchwrap{margin-left:auto; position:relative; flex:0 1 300px; min-width:130px;}
+  .searchwrap input{
+    width:100%; background:rgba(0,0,0,0.35); border:1px solid var(--line); border-radius:999px;
+    color:var(--parchment); padding:7px 14px 7px 32px; font-family:'Spectral',serif; font-size:0.9rem; outline:none;
+  }
+  .searchwrap input:focus{border-color:var(--gold);}
+  .searchwrap .mag{position:absolute; left:11px; top:7px; opacity:0.6; font-size:0.85rem;}
+  #searchResults{
+    position:absolute; top:110%; right:0; width:min(92vw,380px); max-height:60vh; overflow:auto;
+    background:var(--panel-2); border:1px solid var(--gold); border-radius:12px; box-shadow:var(--shadow);
+    display:none; z-index:80;
+  }
+  #searchResults .sr{
+    padding:10px 14px; border-bottom:1px solid var(--line); cursor:pointer; font-size:0.9rem;
+  }
+  #searchResults .sr:hover{background:rgba(216,176,74,0.08);}
+  #searchResults .sr b{color:var(--gold-bright); font-family:'Cinzel',serif; font-size:0.85rem; display:block;}
+  #searchResults .sr span{color:var(--parchment-dim); font-size:0.8rem;}
+  #searchResults .none{padding:12px 14px; color:var(--parchment-dim); font-style:italic; font-size:0.88rem;}
+
+  .tabbar{
+    max-width:1060px; margin:8px auto 0; display:flex; gap:4px; overflow-x:auto;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch; padding-bottom:0;
+  }
+  .tabbar::-webkit-scrollbar{display:none;}
+  .tabbtn{
+    flex-shrink:0; background:transparent; border:none; cursor:pointer;
+    color:var(--parchment-dim); font-family:'Spectral SC',serif; letter-spacing:0.08em;
+    font-size:0.78rem; text-transform:uppercase; padding:9px 13px 11px; position:relative; white-space:nowrap;
+  }
+  .tabbtn .ic{display:block; text-align:center; font-size:1rem; margin-bottom:1px; filter:saturate(0.8);}
+  .tabbtn.active{color:var(--gold-bright);}
+  .tabbtn.active::after{
+    content:""; position:absolute; left:12px; right:12px; bottom:0; height:3px;
+    background:linear-gradient(90deg, var(--ember), var(--gold-bright)); border-radius:3px 3px 0 0;
+  }
+  .tabbtn:hover{color:var(--parchment);}
+  .tabbtn .lockdot{color:var(--ember);}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1060px; margin:0 auto; padding:24px 18px 0;}
+  section.tab{display:none; animation:fadein .25s ease;}
+  section.tab.active{display:block;}
+  @keyframes fadein{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+  .pagehead{margin:6px 0 18px;}
+  .pagehead .kicker{
+    font-family:'Cinzel Decorative',serif; font-size:0.72rem; color:var(--gold-bright);
+    letter-spacing:0.28em; text-transform:uppercase;
+  }
+  .pagehead h2{
+    margin:2px 0 4px; font-size:clamp(1.5rem,4vw,2.1rem); font-weight:900;
+    background:linear-gradient(90deg, #ff6b74, var(--gold-bright) 50%, var(--frost));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .pagehead p{margin:0; color:var(--parchment-dim); font-style:italic;}
+
+  .card{
+    background:linear-gradient(180deg, rgba(49,26,33,0.92), rgba(38,20,25,0.92));
+    border:1px solid var(--line); border-radius:12px;
+    padding:20px 22px; margin-bottom:16px; box-shadow:var(--shadow);
+  }
+  .card h4{font-family:'Cinzel',serif; color:var(--gold-bright); margin:0 0 10px; font-size:1.02rem;}
+  .card h5{font-family:'Spectral SC',serif; color:var(--frost); text-transform:uppercase; letter-spacing:0.08em; font-size:0.78rem; margin:14px 0 6px;}
+  .card p{margin:0 0 10px;}
+  .card p:last-child{margin-bottom:0;}
+  .card ul,.card ol{margin:6px 0 10px; padding-left:20px;}
+  .card li{margin-bottom:6px;}
+  .card.flash, details.acc.flash{animation:flashcard 1.6s ease;}
+  @keyframes flashcard{0%,60%{box-shadow:0 0 0 2px var(--gold), var(--shadow);}100%{box-shadow:var(--shadow);}}
+
+  .tag{
+    display:inline-block; font-family:'Spectral SC',serif; text-transform:uppercase;
+    letter-spacing:0.08em; font-size:0.63rem; padding:3px 10px; border-radius:999px;
+    margin:0 6px 8px 0; border:1px solid currentColor; vertical-align:middle;
+  }
+  .tag-pve{color:#9fe8c8; background:rgba(63,158,120,0.14);}
+  .tag-pvp{color:#ff8a96; background:rgba(194,42,61,0.16);}
+  .tag-ally{color:var(--gold-bright); background:rgba(216,176,74,0.12);}
+  .tag-solo{color:var(--frost); background:rgba(95,208,232,0.10);}
+  .tag-shop{color:#d8b0ff; background:rgba(157,106,232,0.14);}
+  .tag-new{color:#ffb08a; background:rgba(224,67,63,0.16);}
+
+  .tldr{
+    border-left:3px solid var(--gold);
+    background:rgba(216,176,74,0.08);
+    border-radius:0 10px 10px 0; padding:10px 14px; margin:0 0 12px;
+    font-size:0.95rem;
+  }
+  .tldr b{color:var(--gold-bright); font-family:'Spectral SC',serif; letter-spacing:0.06em; font-size:0.75rem; text-transform:uppercase; display:block; margin-bottom:2px;}
+
+  .mechanic{
+    border-left:3px solid var(--frost); background:rgba(95,208,232,0.06);
+    border-radius:0 10px 10px 0; padding:12px 16px; margin:12px 0;
+  }
+  .mechanic .m-title{font-family:'Spectral SC',serif; text-transform:uppercase; letter-spacing:0.08em; font-size:0.7rem; color:var(--frost); margin-bottom:4px;}
+
+  .alert{
+    border:1px solid var(--blood);
+    background:linear-gradient(180deg, rgba(194,42,61,0.16), rgba(194,42,61,0.06));
+    border-radius:12px; padding:16px 20px; margin-bottom:16px;
+  }
+  .alert h4{color:#ff8a96; font-family:'Cinzel',serif; margin:0 0 8px;}
+
+  .goodbox{
+    border:1px solid var(--emerald);
+    background:linear-gradient(180deg, rgba(63,158,120,0.13), rgba(63,158,120,0.04));
+    border-radius:12px; padding:16px 20px; margin-bottom:16px;
+  }
+  .goodbox h4{color:#9fe8c8; font-family:'Cinzel',serif; margin:0 0 8px;}
+
+  /* ---------- Accordions ---------- */
+  details.acc{
+    background:linear-gradient(180deg, rgba(49,26,33,0.92), rgba(38,20,25,0.92));
+    border:1px solid var(--line); border-radius:12px; margin-bottom:12px; box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  details.acc summary{
+    cursor:pointer; list-style:none; padding:16px 20px;
+    display:flex; align-items:center; gap:12px;
+    font-family:'Cinzel',serif; color:var(--gold-bright); font-weight:700; font-size:1rem;
+  }
+  details.acc summary::-webkit-details-marker{display:none;}
+  details.acc summary .em{font-size:1.25rem; width:30px; text-align:center; flex-shrink:0;}
+  details.acc summary .sub{display:block; font-family:'Spectral',serif; font-weight:400; font-size:0.8rem; color:var(--parchment-dim); font-style:italic;}
+  details.acc summary .chev{margin-left:auto; color:var(--parchment-dim); transition:transform .2s; font-size:0.8rem;}
+  details.acc[open] summary .chev{transform:rotate(90deg);}
+  details.acc .accbody{padding:0 20px 18px; border-top:1px solid var(--line); padding-top:14px;}
+  details.acc .accbody p{margin:0 0 10px;}
+  details.acc .accbody ul,details.acc .accbody ol{margin:6px 0 10px; padding-left:20px;}
+  details.acc .accbody li{margin-bottom:6px;}
+  details.acc .accbody h5{font-family:'Spectral SC',serif; color:var(--frost); text-transform:uppercase; letter-spacing:0.08em; font-size:0.78rem; margin:14px 0 6px;}
+
+  /* ---------- Tables ---------- */
+  .tblwrap{overflow-x:auto; margin:10px 0;}
+  table.codex{border-collapse:collapse; width:100%; min-width:560px; font-size:0.9rem;}
+  table.codex th{
+    font-family:'Spectral SC',serif; text-transform:uppercase; letter-spacing:0.07em; font-size:0.68rem;
+    color:var(--parchment-dim); text-align:left; padding:8px 10px; border-bottom:1px solid var(--gold);
+  }
+  table.codex td{padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
+  table.codex td.name{color:var(--gold-bright); font-family:'Cinzel',serif; font-weight:700; white-space:nowrap;}
+  table.codex tr:last-child td{border-bottom:none;}
+
+  /* ---------- Forms / Wizard ---------- */
+  .steps{display:flex; gap:6px; margin:0 0 18px;}
+  .stepdot{
+    flex:1; height:5px; border-radius:5px; background:rgba(255,255,255,0.08); position:relative;
+  }
+  .stepdot.done{background:linear-gradient(90deg, var(--ember), var(--gold-bright));}
+  .wizstep{display:none;}
+  .wizstep.active{display:block; animation:fadein .25s ease;}
+  label.f{
+    display:block; font-family:'Spectral SC',serif; text-transform:uppercase; letter-spacing:0.08em;
+    font-size:0.72rem; color:var(--frost); margin:14px 0 5px;
+  }
+  input[type=text], select, textarea{
+    width:100%; background:rgba(0,0,0,0.35); border:1px solid var(--line); border-radius:10px;
+    color:var(--parchment); padding:10px 12px; font-family:'Spectral',serif; font-size:0.98rem; outline:none;
+  }
+  input[type=text]:focus, select:focus, textarea:focus{border-color:var(--gold);}
+  select{appearance:none; background-image:linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%); background-position:calc(100% - 18px) 50%, calc(100% - 12px) 50%; background-size:6px 6px; background-repeat:no-repeat;}
+  textarea{min-height:100px; resize:vertical;}
+  .choicegrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:8px; margin-top:4px;}
+  .choice{
+    border:1px solid var(--line); border-radius:10px; padding:10px 12px; cursor:pointer;
+    background:rgba(0,0,0,0.25); text-align:center; font-size:0.92rem; user-select:none;
+    transition:border-color .15s, background .15s;
+  }
+  .choice small{display:block; color:var(--parchment-dim); font-size:0.75rem; margin-top:2px;}
+  .choice.sel{border-color:var(--gold); background:rgba(216,176,74,0.13); color:var(--gold-bright);}
+  .herochips{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;}
+  .hchip{
+    border:1px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer;
+    background:rgba(0,0,0,0.25); font-size:0.88rem; user-select:none;
+  }
+  .hchip.sel{border-color:var(--gold); background:rgba(216,176,74,0.15); color:var(--gold-bright);}
+  .hchip .r{font-size:0.68rem; opacity:0.7; margin-left:4px;}
+  .btnrow{display:flex; gap:10px; margin-top:20px; flex-wrap:wrap;}
+  .btn{
+    border:none; cursor:pointer; border-radius:10px; padding:12px 22px;
+    font-family:'Cinzel',serif; font-weight:700; font-size:0.95rem; letter-spacing:0.03em;
+  }
+  .btn-gold{background:linear-gradient(90deg, var(--ember), var(--gold-bright)); color:#1a0d11;}
+  .btn-gold:hover{filter:brightness(1.1);}
+  .btn-ghost{background:transparent; border:1px solid var(--line); color:var(--parchment-dim);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-bright);}
+  .btn-small{padding:8px 14px; font-size:0.82rem;}
+  .btn[disabled]{opacity:0.4; cursor:not-allowed;}
+
+  .dropzone{
+    border:2px dashed var(--line); border-radius:12px; padding:22px; text-align:center;
+    color:var(--parchment-dim); cursor:pointer; transition:border-color .2s;
+  }
+  .dropzone:hover{border-color:var(--gold); color:var(--gold-bright);}
+  .shotgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(96px,1fr)); gap:8px; margin-top:12px;}
+  .shot{position:relative; border:1px solid var(--line); border-radius:8px; overflow:hidden; aspect-ratio:1;}
+  .shot img{width:100%; height:100%; object-fit:cover; display:block;}
+  .shot .rm{
+    position:absolute; top:4px; right:4px; background:rgba(21,10,14,0.85); color:#ff8a96;
+    border:1px solid var(--blood); border-radius:6px; width:22px; height:22px; cursor:pointer;
+    font-size:0.75rem; line-height:1; display:flex; align-items:center; justify-content:center;
+  }
+
+  /* ---------- Plan / chips / stats ---------- */
+  .statline{display:flex; gap:10px; flex-wrap:wrap; margin:10px 0;}
+  .chip{
+    font-family:'Cinzel',serif; font-size:0.82rem;
+    border:1px solid var(--line); border-radius:8px; padding:6px 12px; background:rgba(0,0,0,0.25);
+  }
+  .chip b{color:var(--gold-bright);}
+  .chip.good{border-color:var(--emerald); color:#9fe8c8;}
+  .chip.warn{border-color:var(--ember); color:#ffb08a;}
+  .coin-row{display:flex; gap:14px; flex-wrap:wrap; margin-top:14px;}
+  .coin{
+    flex:1; min-width:130px;
+    background:radial-gradient(ellipse at top, rgba(216,176,74,0.14), rgba(0,0,0,0.2));
+    border:1px solid var(--gold); border-radius:10px; padding:12px 14px; text-align:center;
+  }
+  .coin .amt{font-family:'Cinzel',serif; font-weight:900; color:var(--gold-bright); font-size:1.15rem;}
+  .coin .lbl{font-size:0.75rem; color:var(--parchment-dim); margin-top:2px;}
+
+  .pairing{border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:12px; background:rgba(0,0,0,0.2);}
+  .pairing .pnames{font-family:'Cinzel',serif; font-weight:900; font-size:1.08rem; color:var(--gold-bright);}
+  .pairing .pnames .plus{color:var(--parchment-dim); font-weight:400; margin:0 6px;}
+  .pairing .fitnote{font-size:0.8rem; margin:4px 0 8px;}
+  .fit-both{color:#9fe8c8;} .fit-partial{color:#ffb08a;} .fit-none{color:#ff8a96;}
+
+  .checklist{list-style:none; padding:0; margin:0;}
+  .checklist li{
+    display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px dashed var(--line);
+  }
+  .checklist li:last-child{border-bottom:none;}
+  .checklist .cbox{
+    width:20px; height:20px; border:2px solid var(--gold); border-radius:5px; flex-shrink:0; margin-top:2px;
+    cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:0.75rem; color:transparent;
+  }
+  .checklist li.done .cbox{background:rgba(216,176,74,0.2); color:var(--gold-bright);}
+  .checklist li.done .ctext{opacity:0.45; text-decoration:line-through;}
+
+  .timeline{position:relative; margin-left:12px; padding-left:28px; border-left:2px dashed var(--gold);}
+  .day{position:relative; margin-bottom:22px;}
+  .day::before{
+    content:""; position:absolute; left:-37px; top:2px; width:16px; height:16px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, var(--gold-bright), var(--gold));
+    border:2px solid var(--void); box-shadow:0 0 0 2px var(--gold);
+  }
+  .day.battle::before{background:radial-gradient(circle at 30% 30%, #ff8a7a, var(--blood)); box-shadow:0 0 0 2px var(--blood);}
+  .day-label{font-family:'Cinzel',serif; color:var(--gold-bright); font-weight:700; font-size:0.98rem; margin-bottom:4px;}
+  .day-label em{color:var(--frost); font-style:normal; font-size:0.74rem; font-family:'Spectral SC',serif; text-transform:uppercase; letter-spacing:0.06em; margin-left:8px;}
+  .day ul{margin:0; padding-left:18px;}
+  .day li{margin-bottom:4px;}
+
+  /* ---------- Contribution board ---------- */
+  .fieldnotes{
+    margin-top:16px; border:1px solid var(--emerald); border-radius:10px;
+    background:rgba(63,158,120,0.07); padding:12px 16px;
+  }
+  .fieldnotes .fn-head{
+    font-family:'Spectral SC',serif; text-transform:uppercase; letter-spacing:0.08em;
+    font-size:0.72rem; color:#9fe8c8; margin-bottom:8px;
+  }
+  .fn-item{border-top:1px dashed var(--line); padding:9px 0;}
+  .fn-item:first-of-type{border-top:none;}
+  .fn-item .fn-by{font-family:'Cinzel',serif; font-size:0.78rem; color:var(--gold-bright);}
+  .fn-item p{margin:3px 0 0; white-space:pre-wrap; font-size:0.93rem;}
+  .fn-item .fn-shots{display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;}
+  .fn-item .fn-shots img{width:74px; height:74px; object-fit:cover; border-radius:6px; border:1px solid var(--line); cursor:pointer;}
+  .pend{border:1px solid var(--ember); border-radius:10px; padding:12px 14px; margin-bottom:10px; background:rgba(224,67,63,0.06);}
+  .pend label.f{margin:10px 0 4px;}
+  .pend textarea{min-height:84px;}
+  .fn-head a{font-family:'Spectral',serif; text-transform:none; letter-spacing:0; font-size:0.82rem;}
+  .suggestion{border:1px solid var(--line); border-left:3px solid var(--violet); border-radius:10px; padding:14px 16px; margin-bottom:12px; background:rgba(0,0,0,0.22);}
+  .suggestion .meta{font-family:'Spectral SC',serif; font-size:0.7rem; letter-spacing:0.07em; text-transform:uppercase; color:#d8b0ff; margin-bottom:6px;}
+  .suggestion p{margin:0; white-space:pre-wrap;}
+  .bounty{border:1px dashed var(--ember); border-radius:10px; padding:12px 16px; margin-bottom:10px; background:rgba(224,67,63,0.07);}
+  .bounty b{color:#ffb08a; font-family:'Cinzel',serif;}
+
+  /* ---------- Live decree banner & update prompt ---------- */
+  .decree{
+    border:1px solid var(--gold); border-left:4px solid var(--blood);
+    background:linear-gradient(90deg, rgba(194,42,61,0.16), rgba(216,176,74,0.08));
+    border-radius:10px; padding:12px 16px; margin:0 0 18px; font-size:0.95rem; white-space:pre-wrap;
+  }
+  .decree .dk{
+    display:block; font-family:'Spectral SC',serif; text-transform:uppercase;
+    letter-spacing:0.1em; font-size:0.7rem; color:var(--gold-bright); margin-bottom:4px; white-space:normal;
+  }
+  .updatebar{
+    border:1px dashed var(--frost); color:var(--frost); background:rgba(95,208,232,0.08);
+    border-radius:10px; padding:10px 16px; margin:0 0 18px; cursor:pointer; text-align:center;
+    font-family:'Cinzel',serif; font-size:0.9rem;
+  }
+  .updatebar:hover{background:rgba(95,208,232,0.15);}
+
+  /* ---------- Alliance board posts ---------- */
+  .post .byline{display:flex; align-items:center; gap:11px; margin-bottom:12px;}
+  .post .sigil{
+    width:36px; height:36px; border-radius:50%; flex-shrink:0;
+    background:radial-gradient(circle at 30% 30%, var(--frost), #1c4e63);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cinzel',serif; font-weight:900; color:#eaf9ff; font-size:0.78rem;
+  }
+  .post .sigil.red{background:radial-gradient(circle at 30% 30%, #ff6b74, #6e0f1c); color:#fff;}
+  .post .who{font-family:'Cinzel',serif; font-weight:700; color:var(--gold-bright); font-size:0.95rem; line-height:1.2;}
+  .post .when{font-size:0.7rem; color:var(--parchment-dim); font-family:'Spectral SC',serif; letter-spacing:0.08em; text-transform:uppercase;}
+  .post blockquote{
+    margin:10px 0; padding:10px 14px; border-left:3px solid var(--blood);
+    background:rgba(194,42,61,0.08); border-radius:0 10px 10px 0; font-style:italic;
+  }
+  .codechip{
+    display:inline-block; font-family:'Courier New',monospace; font-weight:700; font-size:0.88rem;
+    border:1px dashed var(--gold); border-radius:8px; padding:5px 12px; margin:4px 6px 4px 0;
+    cursor:pointer; background:rgba(216,176,74,0.08); color:var(--gold-bright); user-select:none;
+  }
+  .codechip:hover{background:rgba(216,176,74,0.2);}
+  .linkrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+  .linkbtn{
+    display:inline-block; border:1px solid var(--line); border-radius:999px; padding:7px 16px;
+    font-size:0.88rem; text-decoration:none; color:var(--frost); background:rgba(0,0,0,0.25);
+  }
+  .linkbtn:hover{border-color:var(--frost); background:rgba(95,208,232,0.08);}
+  .mottoline{
+    text-align:center; font-family:'Cinzel',serif; color:#ff8a96; letter-spacing:0.2em;
+    text-transform:uppercase; font-size:0.78rem; margin:6px 0 12px;
+  }
+
+  .toast{
+    position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(80px);
+    background:var(--panel-2); border:1px solid var(--gold); color:var(--gold-bright);
+    padding:11px 22px; border-radius:999px; font-family:'Cinzel',serif; font-size:0.9rem;
+    box-shadow:var(--shadow); transition:transform .3s ease; z-index:100; max-width:90vw; text-align:center;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);}
+
+  .divider{text-align:center; color:var(--gold); opacity:0.6; letter-spacing:0.6em; margin:20px 0; font-size:0.75rem;}
+  footer{
+    max-width:1060px; margin:50px auto 0; padding:24px 18px;
+    text-align:center; color:var(--parchment-dim); font-style:italic;
+    border-top:1px solid var(--line); font-size:0.88rem;
+  }
+  .srclist{font-size:0.78rem; line-height:1.9;}
+  @media(max-width:700px){
+    .wrap{padding:20px 12px 0;}
+    .card{padding:16px 14px;}
+    details.acc summary{padding:14px 14px;}
+    details.acc .accbody{padding:0 14px 16px; padding-top:12px;}
+    .brand .s{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    .timeline{margin-left:4px; padding-left:22px;}
+    .day::before{left:-31px;}
+    /* Tables become stacked cards on phones — no sideways scrolling */
+    .tblwrap{overflow-x:visible;}
+    table.codex{min-width:0; width:100%; display:block;}
+    table.codex tbody{display:block;}
+    table.codex tr{
+      display:block; border:1px solid var(--line); border-radius:10px;
+      background:rgba(0,0,0,0.22); padding:10px 12px; margin-bottom:10px;
+    }
+    table.codex tr:first-child{display:none;} /* header row */
+    table.codex td{
+      display:block; border-bottom:none; padding:4px 0; white-space:normal;
+    }
+    table.codex td::before{
+      content:attr(data-th);
+      display:block; font-family:'Spectral SC',serif; text-transform:uppercase;
+      letter-spacing:0.07em; font-size:0.64rem; color:var(--frost); margin-bottom:1px;
+    }
+    table.codex td:not([data-th])::before{display:none;}
+    table.codex td.name{
+      font-size:1.02rem; white-space:normal;
+      padding-bottom:6px; border-bottom:1px dashed var(--line); margin-bottom:6px;
+    }
+    table.codex td.name::before{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="crest" title="[DSWK] King Saleh's Knights">
+      <svg viewBox="0 0 40 40" width="26" height="26" aria-hidden="true">
+        <g stroke="#fff" stroke-width="4" stroke-linecap="round">
+          <line x1="11" y1="6" x2="17" y2="34"/>
+          <line x1="21" y1="4" x2="27" y2="32"/>
+          <line x1="31" y1="7" x2="35" y2="29"/>
+        </g>
+      </svg>
+      <img src="img/crest.png" alt="" onerror="this.style.display='none'">
+    </div>
+    <div class="brand">
+      <div class="t">The Warband Codex</div>
+      <div class="s">King Saleh's Knights · DW乂 Death Family</div>
+    </div>
+    <div class="searchwrap">
+      <span class="mag">🔍</span>
+      <input type="text" id="searchbox" placeholder="Search the codex…" autocomplete="off">
+      <div id="searchResults"></div>
+    </div>
+  </div>
+  <nav class="tabbar" id="tabbar">
+    <button class="tabbtn active" data-tab="home"><span class="ic">🏰</span>Hall</button>
+    <button class="tabbtn" data-tab="plan" id="planTabBtn"><span class="ic">📜</span>My Plan <span class="lockdot" id="planLock">•</span></button>
+    <button class="tabbtn" data-tab="events"><span class="ic">🐉</span>Events</button>
+    <button class="tabbtn" data-tab="heroes"><span class="ic">⚔️</span>Heroes</button>
+    <button class="tabbtn" data-tab="pets"><span class="ic">🐾</span>Pets</button>
+    <button class="tabbtn" data-tab="daily"><span class="ic">🕯️</span>Daily</button>
+    <button class="tabbtn" data-tab="growth"><span class="ic">🌿</span>Growth</button>
+    <button class="tabbtn" data-tab="routes"><span class="ic">🧭</span>Routes</button>
+    <button class="tabbtn" data-tab="war"><span class="ic">🛡️</span>War Room</button>
+    <button class="tabbtn" data-tab="alliance"><span class="ic">📯</span>Alliance</button>
+    <button class="tabbtn" data-tab="contribute"><span class="ic">✍️</span>Contribute</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+<div class="updatebar" id="updateBar" style="display:none;" onclick="freshLoad()">⬆ A newer edition of the codex is live — tap here to load it</div>
+<div class="decree" id="decreeBar" style="display:none;"></div>
+
+<!-- ================= HOME ================= -->
+<section class="tab active" id="tab-home">
+  <div class="pagehead">
+    <div class="kicker">✦ The Great Hall ✦</div>
+    <h2>Welcome, Knight of King Saleh</h2>
+    <p>The complete, living battle-manual of the DW乂 Death Family's own Knights — tuned to <em>your</em> account.</p>
+    <p class="mottoline" style="text-align:left; margin-top:8px;">— Long Live The Death Family —</p>
+  </div>
+
+  <div class="goodbox">
+    <h4>⚡ Start here — 2 minutes</h4>
+    <p>This codex adapts to you. Tell it your power, heroes, spending, pets and playstyle, and it forges a <strong>personal battle plan</strong> drawing on every wing of the codex: your marches, talents and artifact, your pet plan, which road-phase you're in and your next gates, spending routing, event marching orders, and your daily checklist. You can even attach screenshots of your city and heroes for the officers to review.</p>
+    <div class="btnrow">
+      <button class="btn btn-gold" onclick="startWizard()">⚒ Forge my Battle Plan</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('importProfile').click()">Load a saved profile</button>
+      <input type="file" id="importProfile" accept=".json,application/json" style="display:none">
+    </div>
+  </div>
+
+  <div class="card" data-s="how to use this codex sharing">
+    <h4>How this codex works</h4>
+    <ul>
+      <li><strong>🏰 Hall</strong> — you are here. House rules and the glossary every recruit needs.</li>
+      <li><strong>📜 My Plan</strong> — your personalized guide. Unlocks after you fill in your details.</li>
+      <li><strong>🐉 Events</strong> — the deep playbooks: Behemoth Trials, Burning Trials, Dragon Trail, Trial of Light, Strongest Lord, and every recurring event. Nothing left to google.</li>
+      <li><strong>⚔️ Heroes</strong> — pairings, skill order, talents, artifacts.</li>
+      <li><strong>🐾 Pets</strong> — the war-pet doctrine: capturing, hidden grades, skills, and the alliance's Sand Lizard build.</li>
+      <li><strong>🕯️ Daily</strong> — the 15-minute ritual that separates top players from tourists.</li>
+      <li><strong>🧭 Routes</strong> — full playthroughs: the Free Road (F2P) and the Gold Road (spender), phase by phase.</li>
+      <li><strong>🛡️ War Room</strong> — alliance doctrine: rallies, shields, behemoths, territory.</li>
+      <li><strong>📯 Alliance</strong> — the Family board: decrees, gift codes, comms links and meta calls from our own officers, each credited to its author.</li>
+      <li><strong>✍️ Contribute</strong> — veterans: add your knowledge. The codex grows with the warband.</li>
+    </ul>
+    <p style="font-size:0.88rem; color:var(--parchment-dim);"><em>Privacy note: your profile and screenshots stay inside this open page — nothing is uploaded unless you choose to send it. The one exception: tips you submit in ✍️ Contribute go to the warband's shared board (visible to the alliance once an officer approves them).</em></p>
+  </div>
+
+  <div class="card" data-s="alliance rules discipline shields rally">
+    <h4>🏛️ The Five Laws of the Warband</h4>
+    <ol>
+      <li><strong>Never die for free.</strong> Shield when you log off during kill events. Heal, don't retrain — wounded troops in the Healing Spring cost a fraction of new ones.</li>
+      <li><strong>Rallies are sacred.</strong> Join behemoth rallies with the <em>requested</em> heroes and troops. One wrong join can wipe a run for 115 other people.</li>
+      <li><strong>Hoard for the horn.</strong> Speedups, CP items and resources are spent <em>inside</em> scoring events (Strongest Lord, Time to Act), never casually.</li>
+      <li><strong>Feed the machine.</strong> Alliance tech donations and help-taps, every day. They buff you back.</li>
+      <li><strong>Move as one.</strong> In wars we fight as a murder-ball at the called pin. Stragglers are merit piñatas.</li>
+    </ol>
+  </div>
+
+  <div class="card" data-s="glossary terms abbreviations cp hm sl dust">
+    <h4>📖 Glossary — speak Knight</h4>
+    <div class="tblwrap"><table class="codex">
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td class="name">CP</td><td>Command Points — the stamina you spend attacking darklings. Caps at 1,200; a full bar earns nothing, keep it burning.</td></tr>
+      <tr><td class="name">HM / Honor</td><td>Honorary Membership (this game's "VIP"). HM8 = second research queue + a free daily legendary hero token. The single most important gem target.</td></tr>
+      <tr><td class="name">SL</td><td>Strongest Lord — the 6-day scoring event that hands out limited legendary heroes. Our whole weekly economy revolves around it.</td></tr>
+      <tr><td class="name">Rally / Garrison</td><td>Rally = group attack led by one player. Garrison = defending inside a city/pass/stronghold.</td></tr>
+      <tr><td class="name">Murder-ball</td><td>The whole alliance stacked on one map pin, moving and killing together.</td></tr>
+      <tr><td class="name">Scorch / Freeze / Ensnare</td><td>Status effects from heroes (e.g. Liliya burns, Velyn freezes). Powerful vs players — <strong>Behemoths are immune to them.</strong></td></tr>
+      <tr><td class="name">Arcane Dust</td><td>Levels your artifacts (to 40). From Dark Chests, Trials and events. Emblems (from duplicate artifacts) level artifact skills.</td></tr>
+      <tr><td class="name">Manastone</td><td>Buff item dropped near Behemoth lairs (CP regen / speed buffs) — also the name of the heal/cleanse stones inside behemoth fights.</td></tr>
+      <tr><td class="name">Warrants</td><td>Daily currency for capturing war pets. 2/day free, 5/day with the Administrative Excellence policy.</td></tr>
+      <tr><td class="name">Merits</td><td>PvP kill currency. 1 Merit = 1 point in SL battle stage; spendable in the Merit shop.</td></tr>
+      <tr><td class="name">T1–T5</td><td>Troop tiers. T4/T5 are your fists; cheap T1s are for gathering.</td></tr>
+      <tr><td class="name">R4 / R5</td><td>Alliance officer ranks. R5 = leader.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card" data-s="update version songs of arcadia patch">
+    <h4>🗞️ Codex edition</h4>
+    <p>Written for <strong>Call of Dragons v1.0.32 “Songs of Arcadia”</strong> (August 2026), Season 1 servers, Gen-1 hero pool. Sources cross-checked: AllClash, COD.Guide, Call of Dragons Guides, Theria Games, official patch notes, and creator videos. <strong>v1.1</strong> adds the 📯 Alliance board — officer posts mirrored from in-game mail, credited to their authors — and the Death Family colors. <strong>v1.2</strong> reworks every table into stacked cards on phones, so nothing scrolls sideways anymore. <strong>v1.3</strong> switches the ✍️ Contribute board to <em>live mode</em> — tips now reach the officers automatically. <strong>v1.4</strong> upgrades the Officer's desk: tips can be polished and re-sorted before publishing, links become clickable, and the living board groups itself by guide section. <strong>v1.5</strong> adds the 📯 <em>Decree of the week</em> banner (officers post it from the desk, every member sees it instantly) and an automatic "newer edition available" prompt. <strong>v1.6</strong> opens two new wings: the 🐾 <em>Pets</em> tab (full war-pet doctrine built around TaTiTheGoat's Sand Lizard build) and the 🧭 <em>Routes</em> tab (complete F2P and spender playthroughs). <strong>v1.7</strong> engraves TaTiTheGoat's ⭐ skill star-upgrade method — straight from the living board into doctrine. <strong>v1.9</strong> rebuilds 📜 My Plan into a full personal codex: road phase, talents &amp; artifact, pet plan, next gates, event marching orders and farm doctrine, all tuned to your answers. <strong>v2.0</strong> brings portraits: hero faces beside names, officer avatars on posts, a real crest — images load from the repo's <code>img/</code> folder, with styled monograms wherever a picture hasn't been added yet. Spot something outdated? <a href="#" onclick="showTab('contribute');return false;">Report it in Contribute</a> — this is a living document.</p>
+  </div>
+</section>
+
+<!-- ================= WIZARD + PLAN ================= -->
+<section class="tab" id="tab-plan">
+  <div class="pagehead">
+    <div class="kicker">✦ The Scriptorium ✦</div>
+    <h2>Your Battle Plan</h2>
+    <p>Answer honestly — the codex only helps if it knows the real you.</p>
+  </div>
+
+  <!-- Wizard -->
+  <div class="card" id="wizard">
+    <div class="steps">
+      <div class="stepdot done" id="sd1"></div><div class="stepdot" id="sd2"></div>
+      <div class="stepdot" id="sd3"></div><div class="stepdot" id="sd4"></div>
+    </div>
+
+    <div class="wizstep active" id="ws1">
+      <h4>Step 1 · Who are you?</h4>
+      <label class="f">In-game name</label>
+      <input type="text" id="f_name" placeholder="e.g. SirLancelot" maxlength="30">
+      <label class="f">Faction</label>
+      <div class="choicegrid" id="f_faction">
+        <div class="choice" data-v="Springwardens">🌸 Springwardens</div>
+        <div class="choice" data-v="Wilderburg">🪓 Wilderburg</div>
+        <div class="choice" data-v="League of Order">⚜️ League of Order</div>
+      </div>
+      <label class="f">Current power</label>
+      <div class="choicegrid" id="f_power">
+        <div class="choice" data-v="under1m">Under 1M</div>
+        <div class="choice" data-v="1to3m">1M – 3M</div>
+        <div class="choice" data-v="3to10m">3M – 10M</div>
+        <div class="choice" data-v="over10m">10M+</div>
+      </div>
+      <label class="f">Highest combat troop tier</label>
+      <div class="choicegrid" id="f_tier">
+        <div class="choice" data-v="t3">T3 or below</div>
+        <div class="choice" data-v="t4">T4</div>
+        <div class="choice" data-v="t5">T5</div>
+      </div>
+      <div class="btnrow"><button class="btn btn-gold" onclick="wizNext(2)">Next →</button></div>
+    </div>
+
+    <div class="wizstep" id="ws2">
+      <h4>Step 2 · How do you play?</h4>
+      <label class="f">Spending per week</label>
+      <div class="choicegrid" id="f_spend">
+        <div class="choice" data-v="f2p">🆓 Free to play<small>€0</small></div>
+        <div class="choice" data-v="low">🪙 Dabbler<small>under €25</small></div>
+        <div class="choice" data-v="mid">💰 Investor<small>€25 – €100</small></div>
+        <div class="choice" data-v="high">👑 Warlord<small>€100+</small></div>
+      </div>
+      <label class="f">Time in game per day</label>
+      <div class="choicegrid" id="f_activity">
+        <div class="choice" data-v="casual">☕ Under 30 min</div>
+        <div class="choice" data-v="regular">⚔️ 30 min – 2 h</div>
+        <div class="choice" data-v="hardcore">🔥 2 h+</div>
+      </div>
+      <label class="f">Your role in the warband</label>
+      <div class="choicegrid" id="f_focus">
+        <div class="choice" data-v="pvp">🗡️ Front-line fighter</div>
+        <div class="choice" data-v="rally">🎯 Rally joiner / filler</div>
+        <div class="choice" data-v="eco">🌾 Builder / gatherer</div>
+        <div class="choice" data-v="unsure">🤷 Not sure yet</div>
+      </div>
+      <label class="f">Farm accounts?</label>
+      <div class="choicegrid" id="f_farms">
+        <div class="choice" data-v="none">🚫 None yet</div>
+        <div class="choice" data-v="one">🌾 One</div>
+        <div class="choice" data-v="multi">🚜 Two or more</div>
+      </div>
+      <div class="btnrow">
+        <button class="btn btn-ghost" onclick="wizNext(1)">← Back</button>
+        <button class="btn btn-gold" onclick="wizNext(3)">Next →</button>
+      </div>
+    </div>
+
+    <div class="wizstep" id="ws3">
+      <h4>Step 3 · Your heroes</h4>
+      <p style="color:var(--parchment-dim); font-size:0.9rem; margin:0 0 4px;">Tap every hero you own (any star level). <b style="color:var(--gold-bright)">L</b> = Legendary, <b style="color:#d8b0ff">E</b> = Epic.</p>
+      <div class="herochips" id="f_heroes"></div>
+      <label class="f">Which march type do you <em>want</em> to main?</label>
+      <div class="choicegrid" id="f_pref">
+        <div class="choice" data-v="magic">🔮 Magic</div>
+        <div class="choice" data-v="marksman">🏹 Marksman</div>
+        <div class="choice" data-v="infantry">🛡️ Infantry</div>
+        <div class="choice" data-v="cavalry">🐎 Cavalry</div>
+        <div class="choice" data-v="unsure">🤷 Recommend for me</div>
+      </div>
+      <label class="f">War pet status</label>
+      <div class="choicegrid" id="f_pet">
+        <div class="choice" data-v="none">🚫 No pet yet</div>
+        <div class="choice" data-v="lizard">🦎 Sand Lizard started</div>
+        <div class="choice" data-v="other">🐉 Other pet equipped</div>
+      </div>
+      <div class="btnrow">
+        <button class="btn btn-ghost" onclick="wizNext(2)">← Back</button>
+        <button class="btn btn-gold" onclick="wizNext(4)">Next →</button>
+      </div>
+    </div>
+
+    <div class="wizstep" id="ws4">
+      <h4>Step 4 · Screenshots &amp; notes <span style="font-family:'Spectral',serif; font-weight:400; font-size:0.8rem; color:var(--parchment-dim);">(optional, but officers love them)</span></h4>
+      <p style="color:var(--parchment-dim); font-size:0.9rem;">Attach screenshots of your city, hero roster or talent trees. They're stored inside your profile file — export it and send it to Nick and the officers can give you tailored advice.</p>
+      <div class="dropzone" onclick="document.getElementById('f_shots').click()">📸 Tap to add screenshots (or drop them here)</div>
+      <input type="file" id="f_shots" accept="image/*" multiple style="display:none">
+      <div class="shotgrid" id="shotgrid"></div>
+      <label class="f">Anything else the officers should know?</label>
+      <textarea id="f_notes" placeholder="e.g. I'm saving for Kinnara, I can only play evenings CET, my Liliya is stuck at 3-4-5-5…"></textarea>
+      <div class="btnrow">
+        <button class="btn btn-ghost" onclick="wizNext(3)">← Back</button>
+        <button class="btn btn-gold" onclick="forgePlan()">⚒ Forge my Battle Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rendered plan -->
+  <div id="planOut" style="display:none;"></div>
+</section>
+
+<!-- ================= EVENTS ================= -->
+<section class="tab" id="tab-events">
+  <div class="pagehead">
+    <div class="kicker">✦ The War Calendar ✦</div>
+    <h2>Event Playbooks</h2>
+    <p>Every PVE event, decoded. Open a scroll, follow the steps, collect the loot.</p>
+  </div>
+
+  <div class="card" data-s="event priority which events matter most">
+    <h4>⭐ If you only remember one thing</h4>
+    <p>Not all events are equal. This is the warband's official priority order — spend your items where they multiply:</p>
+    <div class="tblwrap"><table class="codex">
+      <tr><th>Priority</th><th>Event</th><th>Why</th></tr>
+      <tr><td class="name">#1</td><td><b>Strongest Lord</b></td><td>The only event paying <em>limited legendary heroes</em>. Everything is hoarded for it.</td></tr>
+      <tr><td class="name">#2</td><td>Behemoth raids &amp; Behemoth Trials</td><td>Alliance power + your best free artifact/hero income.</td></tr>
+      <tr><td class="name">#3</td><td>Dragon Trail + Burning Trials pushes</td><td>Zero troop losses, permanent shop income. Free money, daily.</td></tr>
+      <tr><td class="name">#4</td><td>Trial of Light / limited PVE events</td><td>Great rewards for minutes of effort while they run.</td></tr>
+      <tr><td class="name">#5</td><td>Small recurring events</td><td>Time to Act, Ready to Fight, Divine Depository… claim them <em>with</em> what you were doing anyway.</td></tr>
+    </table></div>
+  </div>
+
+  <details class="acc" id="acc-behemoth-trials" data-s="behemoth trials stages guide frost dragon kella tokens trials store">
+    <summary><span class="em">🐻</span><span>Behemoth Trials<span class="sub">Solo stage mode · fight behemoth bosses · Trials Store income</span></span><span class="chev">▶</span></summary>
+    <div class="accbody">
+      <span class="tag tag-pve">PVE</span><span class="tag tag-solo">Solo</span><span class="tag tag-shop">Has shop</span>
+      <div class="tldr"><b>TL;DR</b>Clear every stage you can the day it unlocks, retry freely until you win, and empty your attempts daily — the Trials Store quietly pays hero tokens and upgrade material for zero troop losses.</div>
+      <h5>What it is</h5>
+      <p>A staged solo challenge where you fight <strong>Behemoth bosses</strong> (the same monsters our alliance raids on the map) in a controlled arena. Stages ramp up in difficulty; clearing pays one-time stage rewards plus currency for the <strong>Trials Store</strong>. Patch 1.0.32 added a Stage 5 completion reward (10 Kella tokens) and new store stock — the developers keep feeding this mode, so never let attempts rot.</p>
+      <h5>How to win stages you keep failing</h5>
+      <ol>
+        <li><strong>Fights are free to retry — treat each stage as a puzzle.</strong> Watch what killed you, adjust, go again. Losses here cost nothing.</li>
+        <li><strong>Copy the raid mechanics below.</strong> Every behemoth keeps its signature moves in Trials: dodge the telegraphed red zones, break off during invulnerability phases, and collect the healing manastones the moment they spawn.</li>
+        <li><strong>Skill damage over status effects.</strong> Behemoths are <em>immune to Scorch, Freeze and Ensnare</em> — bring raw skill-damage and survivability, not control. Liliya still works (her damage is huge), but artifacts that trigger off status effects go dead — swap them.</li>
+        <li><strong>Tanks make it trivial.</strong> If a stage lets you field multiple legions, send an infantry legion in <em>first</em> to hold aggro, then damage dealers behind. If you only have one march, kite: keep moving out of charge lines between your skill casts.</li>
+        <li><strong>Mind elite-style immunities.</strong> Some behemoths punish a troop type (e.g. the Giant shreds magic units, Thunder Roc shreds physical, Direbear halves magic damage). If a stage feels impossible, the fix is usually <em>changing troop type</em>, not more power. Full table in the Behemoth Raids scroll below.</li>
+      </ol>
+      <h5>Trials Store — spend order</h5>
+      <ol>
+        <li>Hero tokens for <strong>your main pairing</strong> (check My Plan).</li>
+        <li>Arcane Dust / artifact material.</li>
+        <li>Speedups and resources last — they're cheaper elsewhere.</li>
+      </ol>
+      <p class="tldr" style="margin-top:10px;"><b>⚠ Our server note</b>Stage lists and rewards shift with patches. Beaten a stage others are stuck on? Post your comp in <a href="#" onclick="showTab('contribute');return false;">Contribute</a> — stage-by-stage comps are an open bounty.</p>
+    </div>
+  </details>
+
+  <details class="acc" id="acc-behemoth-raids" data-s="behemoth raids alliance rally giant bear hydra thunder roc necrogiant magma daemon flame dragon frost dragon direbear mechanics">
+    <summary><span class="em">🐉</span><span>Behemoth Raids — all 9 bosses decoded<span class="sub">Alliance rallies · mechanics &amp; counters for every behemoth</span></span><span class="chev">▶</span></summary>
+    <div class="accbody">
+      <span class="tag tag-pve">PVE</span><span class="tag tag-ally">Alliance</span>
+      <div class="tldr"><b>TL;DR</b>Join every raid the officers open, with the exact comp requested. Tanks enter first and taunt; ranged spread behind; everyone dodges red zones and grabs manastones. Status effects do nothing — bring skill damage.</div>
+      <h5>How raids work</h5>
+      <p>The alliance builds towers to reach a Behemoth's Lair, purifies it, and defends for 4 hours to claim it. Raids come around roughly <strong>every 48 hours</strong> — controlled behemoths give region buffs (build/research/gather speed, unit ATK/DEF) and can be <strong>summoned in alliance wars</strong> (one at a time, from designated strongholds, with a cooldown). First purification and every raid pay personal rewards, and killing the small guards near lairs drops <strong>Manastones</strong> — save those buffs for darkling days.</p>
+      <h5>Universal doctrine (read before your first raid)</h5>
+      <ul>
+        <li><strong>Behemoths are immune to status effects</strong> — Scorch/Freeze builds lose their trigger artifacts. Swap to flat-damage artifacts before joining.</li>
+        <li><strong>Tanks first, always.</strong> Infantry legions with taunt heroes walk in, grab aggro, and hold the boss centered — usually facing <em>away</em> from the group so cone attacks and tail swipes miss everyone.</li>
+        <li><strong>Ranged spread out behind.</strong> Most wipe mechanics are AoE circles that punish stacking.</li>
+        <li><strong>Every behemoth enrages</strong> if the fight drags — sustained damage matters more than burst screenshots.</li>
+        <li><strong>Manastones inside the arena heal or cleanse.</strong> Somebody must collect them — if the leader assigns you, that IS your job.</li>
+      </ul>
+      <h5>Boss-by-boss cheat sheet</h5>
+      <div class="tblwrap"><table class="codex">
+        <tr><th>Behemoth</th><th>Killer mechanic</th><th>The counter</th><th>Elite twist</th></tr>
+        <tr><td class="name">Giant Bear</td><td>Charges every 25% HP; frenzies if the charge connects.</td><td>Dodge sideways → bear stuns itself on the wall → burst the damage window. Grab healing manastones after each charge.</td><td>+150% stats; bleed slows you 30% — don't get clipped.</td></tr>
+        <tr><td class="name">Giant</td><td>Debuff-immune; every 25% HP it devours a legion and gains a shield; summons Hammer Trolls.</td><td>Break the shield fast, kill trolls (they drop healing), stop attacking during invulnerability.</td><td>Magic units take +100% damage — <strong>no magic legions on Elite Giant.</strong> Shields 200% stronger.</td></tr>
+        <tr><td class="name">Thunder Roc</td><td>Water zones amplify its lightning; Electric Blast targets 3 players at once; Ball Lightning electrifies pools.</td><td>Stay off water, spread when targeted, collect rocks in safe pools to build healing areas, split up when red circles appear.</td><td>Physical units take +100% damage — <strong>magic legions shine here.</strong> Manastone needs 13 players channeling.</td></tr>
+        <tr><td class="name">Hydra</td><td>Layered poison; unstable manastones explode after ~19s; poison crevices detonate if left open.</td><td>One legion stands on each crevice; the assigned top-damage player collects unstable stones in time; 10 players channel the dispelling stone when poison stacks high.</td><td>Poison Rain every 50s (500 magic dmg/s); ranged deal −20% damage.</td></tr>
+        <tr><td class="name">Direbear</td><td>Dark Rush charge + spreading poison mist; Darkseal hazard zones.</td><td>Dodge the rush at a 90° angle — wall-stun = damage window. Keep it stationary so the mist can't spread.</td><td>Your magic damage −50% (bring physical); it lifesteals when your units drop under 30% HP.</td></tr>
+        <tr><td class="name">Necrogiant</td><td>Two bodies share one HP pool; tethers reduce your damage up close; Darkfire AoE; counterattacks if hit during invulnerability.</td><td>Two tanks split the bodies; stand under protective seals during Darkfire; heal at manastones under the seals; <em>stop hitting it</em> during invulnerable phases.</td><td>Healing you receive −50%; Dark Riposte punishes greedy DPS.</td></tr>
+        <tr><td class="name">Magma Daemon</td><td>Stacking burn marks; arena slowly fills with lava pools.</td><td>Rotate between the four magma targets so nobody eats 5 identical burn stacks; at stage 4 pull back until effects fade; reposition as lava spreads.</td><td>Bigger AoE, faster stacking — rotation discipline is everything.</td></tr>
+        <tr><td class="name">Flame Dragon</td><td>Cone flame charge, tail strike behind, Abyss Lizards that explode on death (75% HP), Dragon Roar fear.</td><td>Tank faces it away; never stand behind it; kill lizards <em>at range</em>; avoid the purple mist (forces random movement).</td><td>Shorter enrage timer, wider AoE — bring your A-team.</td></tr>
+        <tr><td class="name">Frost Dragon</td><td>Cold Front dive hits up to 35% of a legion's max units; Icy Prison circles lock you down.</td><td>Minimum 2 taunt tanks; evacuate to the walls when the dive telegraph appears; never stand in blue circles. 300-second fight — pace your heals.</td><td>Community picks: Syndrion/Ffraegar or Kinnara marksman comps, tank front.</td></tr>
+      </table></div>
+      <h5>What to bring (Season 1 roster)</h5>
+      <ul>
+        <li><strong>Tanks:</strong> Madeline, Garwood, Nika — taunt/hold builds, defense talents.</li>
+        <li><strong>Damage:</strong> Kinnara + Nico marksman march, or Liliya magic march (swap status-trigger artifacts out).</li>
+        <li><strong>March size beats hero level</strong> for damage ranking — come full, come healed.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="acc" id="acc-burning-trials" data-s="burning trials stages pushes shop arcane dust community">
+    <summary><span class="em">🔥</span><span>Burning Trials<span class="sub">Stage-push mode · shop pays Arcane Dust &amp; tokens</span></span><span class="chev">▶</span></summary>
+    <div class="accbody">
+      <span class="tag tag-pve">PVE</span><span class="tag tag-solo">Solo</span><span class="tag tag-shop">Has shop</span><span class="tag tag-new">Veteran input wanted</span>
+      <div class="tldr"><b>TL;DR</b>Push stages until you hard-wall, every day attempts refresh. The shop's Arcane Dust and hero tokens are the cheapest artifact fuel on the server — clearing "just one more stage" weekly compounds hard.</div>
+      <h5>What we know</h5>
+      <p>Burning Trials is the stage-push trial ladder in our server's Trials hub: preset battles that ramp in difficulty, daily/periodic attempts, and a dedicated <strong>shop paying Arcane Dust and hero tokens</strong>. It follows the same design language as Dragon Trail and Behemoth Trials — no permanent troop losses, so failure costs nothing but pride.</p>
+      <h5>Universal stage-push strategy (works in every CoD trial mode)</h5>
+      <ol>
+        <li><strong>Push to your wall on day one</strong>, then re-attempt the wall stage after every hero/talent/artifact upgrade — walls crumble weekly.</li>
+        <li><strong>Read the enemy comp before picking legions.</strong> Counter troop types (cavalry ↔ marksman ↔ infantry triangle; magic hits everything but is squishy).</li>
+        <li><strong>Position before the horn:</strong> tanks in front absorbing lanes, ranged tucked behind, and pull scattered enemies into your kill-zone one group at a time (kiting with a fast melee legion works beautifully).</li>
+        <li><strong>Focus-fire whatever runs at your ranged legions</strong> — protecting your damage is the whole game.</li>
+        <li><strong>Skill timing:</strong> hold your big AoE (e.g. Liliya's Flames) until enemies clump; an early cast on one target is a wasted stage.</li>
+      </ol>
+      <h5>Shop — spend order</h5>
+      <ol>
+        <li><strong>Arcane Dust</strong> (your Infernal Flame / main artifact wants 40 levels of it).</li>
+        <li>Tokens for your main pairing's heroes.</li>
+        <li>Everything else only when the above are sold out.</li>
+      </ol>
+      <div class="bounty"><b>🏆 Open bounty:</b> public guides haven't documented Burning Trials stage-by-stage yet — our veterans can be first. Beat a wall stage? Post the stage number, your legions and the trick in <a href="#" onclick="showTab('contribute');return false;">Contribute</a> and Nick will engrave it here with credit.</div>
+    </div>
+  </details>
+
+  <details class="acc" id="acc-dragon-trail" data-s="dragon trail trials campaign stages stars kiting quick loot store chakcha">
+    <summary><span class="em">🗺️</span><span>Dragon Trail<span class="sub">PvE campaign · 3-star pushing · Quick Loot &amp; store</span></span><span class="chev">▶</span></summary>
+    <div class="accbody">
+      <span class="tag tag-pve">PVE</span><span class="tag tag-solo">Solo</span><span class="tag tag-shop">Has shop</span>
+      <div class="tldr"><b>TL;DR</b>Troops never die here — replay freely. Push main stages for stars, claim Quick Loot every single day, and spend Dragonglass on epic hero tokens early, legendary tokens later.</div>
+      <h5>What it is</h5>
+      <p>The campaign mode: a chain of battles paying <strong>Dragonglass, Prestige and hero EXP</strong> hourly based on how far you've cleared — like an idle-income meter strapped to your progress. Main stages use <em>your</em> real heroes, legions and buffs; branch/side stages hand you preset troops (your buffs don't apply — it's a pure tactics check). Performance earns 1–3 stars; more stars, more loot.</p>
+      <h5>Beating hard stages</h5>
+      <ol>
+        <li><strong>Kite:</strong> send a fast melee legion to poke the enemy cluster, walk it back into your massed ranged legions, collapse.</li>
+        <li><strong>Position by range before starting:</strong> tanks forward, marksmen/mages behind, never side-by-side.</li>
+        <li><strong>Kill whatever targets your ranged first.</strong></li>
+        <li><strong>Pull scattered groups one at a time</strong> — fighting two camps at once is how stages are lost.</li>
+        <li>Stuck anyway? It's a power gate: upgrade heroes/talents/artifacts, come back in a few days. Alliance tech and behemoth buffs count here too.</li>
+      </ol>
+      <h5>Daily habits</h5>
+      <ul>
+        <li>Claim <strong>Quick Loot</strong> (2h of instant accumulated rewards) every day — loot otherwise caps at 24h, so log in before the meter overflows.</li>
+        <li>Re-run your best stages after every big power-up to convert 2★ → 3★.</li>
+      </ul>
+      <h5>Dragon Trail Store — spend order</h5>
+      <ol>
+        <li>New/low-spend players: <strong>epic hero tokens</strong> (finish Waldyr/Gwanwyn fast) — and cheap gathering tokens if you run a farm.</li>
+        <li>Established players: <strong>legendary tokens for your main pairing</strong>.</li>
+        <li>Speedups/resources only as overflow.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="acc" id="acc-trial-of-light" data-s="trial of light event battlefields warrior points cavalry infantry marksman mount tempest">
+    <summary><span class="em">☀️</span><span>Trial of Light<span class="sub">Limited event · 3 battlefields · Warrior Points</span></span><span class="chev">▶</span></summary>
+    <div class="accbody">
+      <span class="tag tag-pve">PVE</span><span class="tag tag-solo">Solo</span>
+      <div class="tldr"><b>TL;DR</b>Start day one, kill nonstop — points decay but <em>levels never drop</em>, so bank levels early. Take the hardest difficulty you can survive, and never start a run within 10 minutes of the event ending.</div>
+      <h5>What it is</h5>
+      <p>A timed horde-slaughter event at Mount Tempest: defeat as many dark creatures as possible inside the limit. <strong>Three battlefields unlock one per day</strong>, each with two difficulties (harder = more points). Kills grant <strong>Warrior Points → Warrior Levels</strong> that buff your attributes; points bleed away over time, but levels are permanent for the event.</p>
+      <h5>The three loadouts</h5>
+      <ul>
+        <li><strong>Unstoppable</strong> — cavalry speed massively boosted (Alistair &amp; Emrys style): ride circles, snowball kills.</li>
+        <li><strong>Steel Battalion</strong> — infantry DEF boosted (Garwood &amp; Bakhar style): grind through everything, lose nothing.</li>
+        <li><strong>On Target</strong> — marksman attack effects boosted (Kinnara &amp; Nico style): usually the highest kill rate for confident players.</li>
+      </ul>
+      <h5>Playbook</h5>
+      <ol>
+        <li>Day 1: clear battlefield 1 on the higher difficulty if you can survive it; drop down only if you're actually dying.</li>
+        <li>Convert points to levels ASAP — early levels make every later run faster (points decay, levels don't).</li>
+        <li>Each battlefield's rewards claim <strong>once</strong> — clear all three across the three days.</li>
+        <li>Watch the clock: new runs are blocked in the final 10 minutes.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="acc" id="acc-strongest-lord" data-s="strongest lord event six stages training darklings gathering power up battle points">
+    <summary><span class="em">👑</span><span>Strongest Lord<span class="sub">THE event · 6 stages · limited legendary heroes</span></span><span class="chev">▶</span></summary>
+    <div class="accbody">
+      <span class="tag tag-pve">PVE</span><span class="tag tag-pvp">PVP finale</span><span class="tag tag-solo">Ranked</span>
+      <div class="tldr"><b>TL;DR</b>Six 24-hour stages: Training → Darklings → Gathering → Power-Up → Cleanup → Battle. Hoard <em>everything</em> beforehand, spend <em>only</em> inside the matching stage, shield during Battle. It's the only event paying limited legendary heroes.</div>
+      <h5>Why the warband plans around it</h5>
+      <p>Daily stage rankings, overall Armament ranking and Battle ranking each pay separately, and top ranks include <strong>limited legendary hero tokens</strong>. Preparation beats reaction: whoever hoards longest, wins.</p>
+      <h5>Stage-by-stage playbook</h5>
+      <div class="timeline" style="margin-top:14px;">
+        <div class="day"><div class="day-label">Stage 1 <em>Legion Training</em></div>
+          <ul>
+            <li>Pre-queue your longest training batch timed to finish <em>after</em> the stage opens; then pop → speedup → re-queue all day.</li>
+            <li>Points per unit: T1 = 5 · T2 = 10 · T3 = 20 · T4 = 40 · T5 = 100. <strong>Upgrading a T4 → T5 pays 60 pts</strong> and is the most efficient play if you have T5 unlocked and banked T4s.</li>
+            <li>Manastone buffs + high HM level = faster training = more points.</li>
+          </ul>
+        </div>
+        <div class="day"><div class="day-label">Stage 2 <em>Defeat Darklings</em></div>
+          <ul>
+            <li>Enter with a full CP bar and every CP item you've hoarded. Chain-attack without returning home for the CP discount (50 → 30).</li>
+            <li><strong>Level 21+ darklings</strong> for max points; Peacekeeping-tree heroes cut costs to 40 CP.</li>
+            <li>Manastone (from behemoth lair guards) = bonus CP regen all day.</li>
+          </ul>
+        </div>
+        <div class="day"><div class="day-label">Stage 3 <em>Resource Gathering</em></div>
+          <ul><li>All 5 legions gathering for 24 hours, zero downtime. <strong>Mana nodes pay the most.</strong> Gathering heroes/talents/pets equipped; farm accounts shipping on top.</li></ul>
+        </div>
+        <div class="day"><div class="day-label">Stage 4 <em>Power Up</em></div>
+          <ul><li>Finish pre-queued buildings &amp; research with hoarded speedups. <strong>The Mana production building costs the most but pays the most points.</strong> Keep a Manastone speed buff live.</li></ul>
+        </div>
+        <div class="day"><div class="day-label">Stage 5 <em>Cleanup</em></div>
+          <ul><li>All four activities score at reduced value — dump the leftovers. Then prep for war: heal everything, switch talents to PvP, coordinate with officers.</li></ul>
+        </div>
+        <div class="day battle"><div class="day-label">Stage 6 <em>Battle</em></div>
+          <ul>
+            <li>Kills &amp; Merits = points (1 Merit = 1 pt); <strong>T5 kills pay best, T4 still worth it.</strong></li>
+            <li>Hunt gatherers on the map and weaker cities; move with the murder-ball, never solo.</li>
+            <li><strong>Shield the second you step away.</strong> Dead troops during a scoring day are double losses.</li>
+            <li>Farm-account trick: kill your own farm's or a volunteer's minimal marches for safe points — officers coordinate this.</li>
+          </ul>
+        </div>
+      </div>
+      <h5>The golden rule between events</h5>
+      <p><strong>Never casually burn speedups, CP items or big resource piles again.</strong> Bank everything for the next Strongest Lord. This one habit out-earns any bundle you could buy.</p>
+    </div>
+  </details>
+
+  <details class="acc" id="acc-recurring" data-s="recurring events time to act ready to fight divine depository eliana breaking through behemoth hunter song of solidarity smash the shadows lucky spin road to glory">
+    <summary><span class="em">🎪</span><span>Recurring &amp; side events<span class="sub">Time to Act · Ready to Fight · Divine Depository · and friends</span></span><span class="chev">▶</span></summary>
+    <div class="accbody">
+      <span class="tag tag-pve">PVE</span><span class="tag tag-ally">Some alliance</span>
+      <div class="tldr"><b>TL;DR</b>These pay you for things you're doing anyway — the skill is <em>timing</em>: hold speedups for Time to Act windows (when SL isn't nearer), hold a training batch for Ready to Fight, and always tap through the events tab before spending anything.</div>
+      <div class="tblwrap"><table class="codex">
+        <tr><th>Event</th><th>What it wants</th><th>Warband play</th></tr>
+        <tr><td class="name">Time to Act</td><td>Spend speedups (2 days)</td><td>If Strongest Lord is far away, burn planned speedups <em>inside</em> this window for double-dipped rewards. Never burn outside event windows.</td></tr>
+        <tr><td class="name">Ready to Fight</td><td>Train units (~1,600 needed)</td><td>Trivial: time a normal training batch to finish during it. Low tiers count.</td></tr>
+        <tr><td class="name">Divine Depository</td><td>Collect city production, gather, kill darklings → chests</td><td>Pure overlap with your daily ritual — just remember to claim the chests (speedups + silver/gold keys).</td></tr>
+        <tr><td class="name">Eliana's Crisis</td><td>Kill neutral units → Ceremonial Masks → summon Dark Eliana</td><td>Summon the boss when alliance mates are online to share the kill rewards.</td></tr>
+        <tr><td class="name">Breaking Through</td><td>Escort/protect the caravan</td><td>Run it with a fast cavalry march; call for backup if raiders camp the route.</td></tr>
+        <tr><td class="name">Behemoth Hunter</td><td>Participate in behemoth captures during the window</td><td>Free multiplier on raids we were doing anyway — check the window before we schedule raids.</td></tr>
+        <tr><td class="name">Song of Solidarity</td><td>Alliance activity points</td><td>Help-taps, donations, rallies — the Five Laws already cover you. Claim the milestones.</td></tr>
+        <tr><td class="name">Smash the Shadows</td><td>Alliance rallies vs Shadow Forts (timed)</td><td>Top damage dealers get up to <strong>10× rewards</strong> — fill officer rallies with your biggest march, full and healed.</td></tr>
+        <tr><td class="name">Lucky Spin</td><td>Gems/tickets for wheel spins</td><td>Only when the featured legendary is one <em>your plan</em> wants (it's where wheel-exclusive heroes like Kinnara live). Otherwise skip — the house always wins.</td></tr>
+        <tr><td class="name">Road to Glory</td><td>7-day starter checklist</td><td>New members: finish everything — it pays Kregg, tokens and keys that set up your first month.</td></tr>
+      </table></div>
+    </div>
+  </details>
+</section>
+
+<!-- ================= HEROES ================= -->
+<section class="tab" id="tab-heroes">
+  <div class="pagehead">
+    <div class="kicker">✦ The Armory ✦</div>
+    <h2>Heroes, Pairings &amp; Power</h2>
+    <p>Where every token should go — and the traps that eat them.</p>
+  </div>
+
+  <div class="card" data-s="skill upgrade trap random tokens deputy commander stars medals awakening">
+    <h4>⚙️ The four mechanics everyone gets wrong</h4>
+    <div class="mechanic"><div class="m-title">1 · Skill upgrades are RANDOM</div>
+      <p>Spending tokens upgrades a <em>random unlocked skill</em>. Every star unlocks another skill into that random pool. So: <strong>max the first skill (the active) before starring up</strong>, and use the skill-lock feature carefully — it only protects skills <em>before</em> the one you're pushing.</p></div>
+    <div class="mechanic"><div class="m-title">2 · Token economy</div>
+      <p>Maxing a Legendary costs ~690 tokens (Epic ~340). <strong>Universal Legendary tokens are your most precious currency</strong> — never split them across heroes; finish one pairing first. Daily faucet: Honor level 8+ gifts a chosen legendary token every day. Set it to your main hero and never touch it again.</p></div>
+    <div class="mechanic"><div class="m-title">3 · Commander vs Deputy</div>
+      <p>The <strong>commander contributes skills + talents + artifact</strong>; the <strong>deputy contributes only skills</strong> (+ capacity). Your deepest talent tree always leads. Deputies usually only need their 1st skill maxed (e.g. Velyn 5-1-1-1 behind Liliya).</p></div>
+    <div class="mechanic"><div class="m-title">4 · Awakening</div>
+      <p>Level 40+ with all skills 5-5-5-5 awakens the 5th skill — the single biggest power spike a hero gets. This is the finish line every token marches toward.</p></div>
+  </div>
+
+  <div class="card" data-s="meta pairings season 1 magic marksman infantry cavalry liliya velyn kinnara nico madeline">
+    <h4>🏆 Season-1 meta pairings (our server's hero pool)</h4>
+    <p style="color:var(--parchment-dim); font-style:italic; margin-top:-4px;">Fill in <a href="#" onclick="startWizard();return false;">My Plan</a> and the codex picks from this table <em>for you</em>, based on the heroes you actually own.</p>
+    <div class="tblwrap"><table class="codex" id="pairtable">
+      <tr><th>March</th><th>Pairing</th><th>Best at</th><th>Notes</th></tr>
+      <tr><td class="name">🔮 Magic</td><td><b>Liliya + Velyn</b></td><td>Open field · the S+ pairing</td><td>Fire AoE + freeze/crit. Liliya leads (deeper talents). Velyn 5-1-1-1 as deputy; his tokens flow from gold chests.</td></tr>
+      <tr><td class="name">🔮 Magic</td><td>Liliya + Waldyr / Alwyn</td><td>Open field / PvE</td><td>Waldyr = debuff bombing; Alwyn amplifies Liliya's burn. Great until Velyn arrives.</td></tr>
+      <tr><td class="name">🔮 Magic</td><td>Waldyr + Alwyn</td><td>F2P core</td><td>All-epic, tokens rain from events. The budget mage march that still trades up.</td></tr>
+      <tr><td class="name">🏹 Marksman</td><td><b>Kinnara + Nico</b></td><td>Open field / behemoth DPS</td><td>Kinnara is S+ PvP control; Nico's 1st skill buffs his commander. Kinnara's tokens live in wheel events.</td></tr>
+      <tr><td class="name">🏹 Marksman</td><td>Nico + Gwanwyn</td><td>Early game / darkling farming</td><td>Gwanwyn is the F2P peacekeeping queen — stable AoE damage, cheap tokens.</td></tr>
+      <tr><td class="name">🛡️ Infantry</td><td><b>Madeline + Nika</b></td><td>Open field / rally / garrison</td><td>The "Shield of Thorns" — +35% counterattack damage, splash when low. Our standard front line.</td></tr>
+      <tr><td class="name">🛡️ Infantry</td><td>Madeline + Garwood</td><td>Tanking / garrison</td><td>Highest damage-soak in the version: shields + healing. Boring, immortal, essential in behemoth raids.</td></tr>
+      <tr><td class="name">🛡️ Infantry</td><td>Garwood + Eliana</td><td>Garrison / support</td><td>Heal-loop + 30% DEF. Zero kill power — it exists to not die.</td></tr>
+      <tr><td class="name">🐎 Cavalry</td><td><b>Bakshi + Emrys</b></td><td>Mobility / harassment / darklings</td><td>Fast, skill-damage burst; snipe gatherers, cap flags, chase stragglers. Bakshi leads for skill damage.</td></tr>
+      <tr><td class="name">🐎 Cavalry</td><td>Emrys + Alistair</td><td>Rally filler</td><td>Budget cavalry with rally utility.</td></tr>
+    </table></div>
+    <h5>Growing into Season 2+</h5>
+    <p>Gen-2 heroes (Goresh, Skogul, Syndrion, Ffraegar, Bahorn…) arrive with the next season. Rule of thumb from the long-term tier data: <strong>Liliya, Kinnara, Theia and Madeline keep their value for seasons</strong>; Nico and Nika fade — don't over-invest tokens in heroes the meta will replace. When in doubt, bank Universal tokens.</p>
+  </div>
+
+  <div class="card" data-s="talents talent tree keystone peacekeeping pvp builds">
+    <h4>🌳 Talents — max the path, don't sprinkle</h4>
+    <ul>
+      <li><strong>Pick one route to a keystone and fill each node 5/5 before moving on.</strong> One point in ten nodes is the weakest spend in the game.</li>
+      <li><strong>Farming/darkling days:</strong> Peacekeeping tree — cheaper CP per hit (50→40), bonus darkling damage, extra loot talents.</li>
+      <li><strong>War days:</strong> your damage tree (Skills/Magic for mages, Precision for marksmen) — ATK, skill damage, rage generation, then survivability. Peacekeeping nodes do nothing against players.</li>
+      <li>Talent resets cost gems/Books of Alteration — spenders swap builds per event; F2P pick the build matching how they actually spend most days.</li>
+      <li>Only the <strong>commander's</strong> talents apply — never spend talent resets on deputies.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-s="artifacts arcane dust emblems infernal flame behemoth immune">
+    <h4>🗡️ Artifacts</h4>
+    <ul>
+      <li>Artifacts level to <strong>40</strong> with Arcane Dust (stars auto at 10/20/30/40); artifact <em>skills</em> level with Emblems from duplicate copies.</li>
+      <li>Dust sources: <strong>Dark Chests (2 keys daily, cap 5 — never cap), Trials modes, Dark Creatures, events.</strong></li>
+      <li><strong>One artifact to 40 before touching a second.</strong> Your main march's artifact is your whole account's sharpest edge.</li>
+      <li>Mage mains: <strong>Infernal Flame</strong> is the king — but its Scorch-triggered passive <strong>goes dead vs Behemoths</strong> (status immunity). Swap to a flat-damage artifact for raids and trials, swap back after.</li>
+      <li>End of season: gem-priced <strong>artifact draws</strong> are one of the best F2P gem sinks.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-s="war pets pointer sand lizard faedrake sanctuary">
+    <h4>🐾 War Pets</h4>
+    <p>Pets got their own wing of the codex — the full doctrine (capturing, hidden grades, the 3-per-type skill rule, rerolls) plus <strong>TaTiTheGoat's Sand Lizard healing build</strong> and the march-specific second-pet table all live in the <a href="#" onclick="showTab('pets');return false;">🐾 Pets tab</a>. Short version: capture daily, build the lizard first, check grades before investing, never reroll your equipped pet.</p>
+  </div>
+</section>
+
+<!-- ================= WAR PETS ================= -->
+<section class="tab" id="tab-pets">
+  <div class="pagehead">
+    <div class="kicker">✦ The Sanctuary ✦</div>
+    <h2>War Pets</h2>
+    <p>Captured beasts that march with your legions — and the Family's doctrine for building them.</p>
+  </div>
+
+  <div class="card" data-s="war pets why matter quick start overview sanctuary">
+    <h4>🐾 Why pets matter</h4>
+    <div class="tldr"><b>TL;DR</b>Capture every day (Warrants expire), build the alliance's <strong>Sand Lizard healing build</strong> first (works on every troop type), check hidden stat grades before investing, and never reroll your equipped pet. A good pet is a permanent buff your march carries into every fight.</div>
+    <p>A war pet attaches to a legion and fires its skills throughout the battle — healing, stat auras, debuffs. Unlike heroes, pets aren't drawn from a gacha: you hunt them on the map, and <em>which copy you keep</em> matters more than which species you find first. This tab is the full doctrine; the alliance's official build call comes from <strong>TaTiTheGoat's board post</strong>, engraved below.</p>
+  </div>
+
+  <div class="card" data-s="capture warrants hunt beasts search purify administrative excellence policy rarity">
+    <h4>🪤 Capturing — Warrants &amp; the hunt</h4>
+    <ul>
+      <li>Open map <strong>Search → Beasts</strong>, pick a target, defeat it, then <strong>Capture</strong> — costs 1 Warrant. Captured beasts are purified into your Sanctuary.</li>
+      <li><strong>2 free Warrants a day</strong> (reset at UTC midnight); the <strong>Administrative Excellence policy raises it to 5</strong> — for pet hunters that policy is worth taking.</li>
+      <li>Deeper, higher-level map zones roll better rarity. <strong>Legendary captures are rare (~2%)</strong> — volume is the strategy, so spend every Warrant, every day.</li>
+      <li>Quality tiers run Advanced → Epic → Legendary, but don't fixate on rarity — grades and skills (below) decide whether a copy is actually good.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-s="attributes hidden grades strength agility intelligence endurance luck spirit growth rate">
+    <h4>🧬 Attributes &amp; hidden grades — where pets are won</h4>
+    <p>Every pet has six attributes: <strong>Strength, Agility, Intelligence, Endurance, Luck and Spirit</strong>. Each <em>copy</em> rolls a hidden <strong>growth grade (C → S)</strong> per attribute, and stats scale as base + growth × level — so grades compound with every level you feed the pet.</p>
+    <ul>
+      <li>Grades multiply the skills that scale off that attribute. <strong>A well-rolled Epic beats a badly-rolled Legendary.</strong></li>
+      <li>Before investing in any copy, check the grades on the stats its build actually uses (for the Sand Lizard build: TaTi's five, below).</li>
+      <li>Caught a better-graded copy of your species? That's your new project — the old one becomes reroll fodder.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-s="pet skills slots types skill cards talent duplicate three per type rule">
+    <h4>🎓 Skills — 8 slots, the 3-per-type rule</h4>
+    <ul>
+      <li>A pet holds up to <strong>8 skill slots</strong> (slot count is rolled at capture or regeneration).</li>
+      <li>Skills come in <strong>6 types, and only 3 skills per type work</strong> — a fourth of the same type is wasted. Build with intent, not hoarding.</li>
+      <li><strong>Talent (signature) skills are fixed at capture</strong> and can't be taught; common skills are taught with <strong>Skill Cards</strong> from Gift Draws, shops and events.</li>
+      <li>Duplicate skills don't stack — only the highest copy triggers. Skills themselves rank up in ★ stars — and the XP-efficient way to push them is <strong>TaTi's star method</strong>, two cards down.</li>
+    </ul>
+  </div>
+
+  <div class="card post" data-s="sand lizard healing build alliance doctrine tatithegoat stone aura tranquility divine blessing great care outbursts rage pure strength interruption">
+    <div class="byline">
+      <div class="sigil red">TT<img src="img/tatithegoat.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+      <div><div class="who">[DSWK] TaTiTheGoat</div><div class="when">Alliance doctrine · from the board, 13 Aug 2026</div></div>
+    </div>
+    <h4 style="margin-top:0;"><span class="hav lg"><b>🦎</b><img src="img/pet-sandlizard.png" alt="" loading="lazy" onerror="this.style.display='none'"></span>The alliance build: Sand Lizard, full healer</h4>
+    <p>The Family's official first-pet call: <strong>the Sand Lizard</strong>. Used right it's extremely good, providing a ton of healing — and because the build heals rather than boosting one damage type, <strong>it works on every troop type</strong>. One doctrine, 130+ Knights, zero "but my march is different" excuses.</p>
+    <h5>Stats to hunt (hidden grades)</h5>
+    <p><strong>Intelligence, Luck, Agility, Strength and Spirit.</strong> It's crucial to have at least some of these rolled high — but you don't need all of them at S-grade; in TaTi's words, <em>"that's for the whales :D"</em>. A copy with 2–3 of these at A/S is a keeper.</p>
+    <h5>The 8-skill build</h5>
+    <p><strong>Stone Aura · Advanced Stone Aura · Tranquility · Divine Blessing · Great Care · Outbursts of Rage · Pure Strength · Interruption</strong> — exactly fills the 8 slots.</p>
+    <h5>How to assemble it</h5>
+    <ol>
+      <li>Spend Warrants on Sand Lizards until you land a copy with good grades on the stats above.</li>
+      <li>Teach the missing build skills with Skill Cards from Gift Draws (daily sanctuary care funds them).</li>
+      <li>Level the pet — grades compound per level, so the good copy pulls further ahead as it grows.</li>
+      <li>Spare lizards become reroll fodder chasing a god-roll; <em>never</em> reroll the one you've equipped.</li>
+    </ol>
+    <p style="font-size:0.85rem; color:var(--parchment-dim);">Original post on the <a href="#" onclick="showTab('alliance');return false;">📯 Alliance board</a> — credit where it's due.</p>
+  </div>
+
+  <div class="card post" data-s="pet skill upgrade stars release feed xp tatithegoat star method fodder efficient">
+    <div class="byline">
+      <div class="sigil red">TT<img src="img/tatithegoat.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+      <div><div class="who">[DSWK] TaTiTheGoat</div><div class="when">From the living board · 14 Aug 2026</div></div>
+    </div>
+    <h4 style="margin-top:0;">⭐ Skill star-upgrading — stop wasting pet XP</h4>
+    <p>Pushing a build skill to <strong>3★</strong> by brute force burns a fortune. TaTi's method is the most resource-efficient route currently known. The trick: released pets hand you a skill, and what you upgrade on the fodder pet <em>before</em> releasing steers what you receive.</p>
+    <h5>Phase 1 — to 1★</h5>
+    <ol>
+      <li>Capture a pet and regenerate it until it has <strong>2 skills</strong>.</li>
+      <li>Upgrade the <strong>secondary (unused) skill to 1★</strong>, then <strong>release</strong> the pet.</li>
+      <li>You have roughly an <strong>83% chance to receive the primary skill</strong> — feed it to your main pet.</li>
+      <li>Repeat until your main pet's skill reaches 1★.</li>
+    </ol>
+    <h5>Phase 2 — to 2★</h5>
+    <ol>
+      <li>Capture another 2-skill pet and make sure its <strong>primary skill is at least 1★</strong>.</li>
+      <li>Upgrade the <strong>secondary (unused) skill to 2★</strong>, then release.</li>
+      <li>Received the 1★ primary? Feed it to your main pet. Repeat until 2★.</li>
+    </ol>
+    <h5>Phase 3 — to 3★ <span style="font-family:'Spectral',serif; font-weight:400; font-size:0.8rem; color:var(--parchment-dim);">(where most players waste resources)</span></h5>
+    <ol>
+      <li>Capture a 2-skill pet and upgrade its <strong>primary skill to 2★</strong>.</li>
+      <li><strong>Do NOT release it</strong> — feed the whole pet directly into your main pet.</li>
+      <li>Repeat until your main pet's skill hits 3★.</li>
+    </ol>
+    <div class="tldr"><b>Memory rule</b>1★ = unused skill to 1★ → release · 2★ = unused skill to 2★ → release · 3★ = primary skill to 2★ → feed the pet directly.</div>
+    <p style="font-size:0.85rem; color:var(--parchment-dim);">Submitted through the living board, 14 Aug 2026 — this is what the ✍️ Contribute pipeline is for.</p>
+  </div>
+
+  <div class="card" data-s="second pet sapphire faedrake painbloom venomous lizard march specific tier list">
+    <h4>🐉 Your second pet — march-specific endgame</h4>
+    <p>Once the lizard heals the whole warband, global tier data says specialize by march:</p>
+    <div class="tblwrap"><table class="codex">
+      <tr><th>Your march</th><th>Pet</th><th>Why</th></tr>
+      <tr><td class="name">🔮 Magic (Liliya/Velyn)</td><td><b>Sapphire Faedrake</b></td><td>Ranked the #1 Gen-1 pet to build — its Painbloom line stacks damage every time your heroes land Scorch/Freeze. Literally built for our main march.</td></tr>
+      <tr><td class="name">🛡️ Infantry</td><td>Venomous Lizard</td><td>Long-term infantry value; pairs with the Madeline front line.</td></tr>
+      <tr><td class="name">🏹 Marksman</td><td>Snowpeak Roc</td><td>The Gen-1 archer pick until later-generation pets arrive with their heroes.</td></tr>
+      <tr><td class="name">🐎 Cavalry</td><td>Golden Roc / Berserk Faedrake</td><td>Physical burst to match fast marches.</td></tr>
+    </table></div>
+    <p style="font-size:0.9rem;"><strong>Honest note:</strong> global tier lists rank the Sand Lizard as niche — our alliance runs it as the universal standard anyway, because one healing build every member can field beats a perfect pet most members don't have. Officers' call stands; the Faedrake is the magic-main's second project, not a replacement. One behemoth caveat: Painbloom-style status-synergy pets lose value against status-immune behemoths — the healing lizard never does.</p>
+  </div>
+
+  <div class="card" data-s="affection feeding daily care gift draws naming poop hearts">
+    <h4>💚 Affection &amp; daily care</h4>
+    <ul>
+      <li>Pets can't deploy outside the city until <strong>Affection level 2</strong> — tap the hearts, clean the poop (genuinely the best token source), feed the preferred food (each species has one, e.g. bears love honey).</li>
+      <li>Care tokens fund <strong>Gift Draws</strong> — the faucet for Skill Cards and potions. 10 tokens = 1 draw.</li>
+      <li>Affection 5 lets you name the pet. Name the lizard something the enemy will read in battle reports.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-s="rerolls regeneration potions gamble spares equipped merit shop vip">
+    <h4>🎲 Rerolls — Regeneration Potions</h4>
+    <ul>
+      <li>A potion rerolls a pet's <strong>quality, base attributes and skill slots</strong> — species stays fixed. It's a slot machine.</li>
+      <li><strong>Only reroll spare captures</strong>, chasing better grades/slots. Rerolling your equipped, leveled pet can destroy weeks of progress in one tap.</li>
+      <li>Potion sources: VIP/HM store (~40 gems), Merit store, daily events.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-s="daily pet routine checklist warrants sanctuary sweep">
+    <h4>📿 The daily pet minute</h4>
+    <ul>
+      <li>Sanctuary sweep: hearts → poop → feed (all pets, not just the equipped one).</li>
+      <li>Spend every Warrant on your current target species.</li>
+      <li>Gift Draw if you've banked 10 tokens; bank Skill Cards for the build, not random teaching.</li>
+      <li>New capture? Check its grades against your keeper before feeding anything.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= DAILY ================= -->
+<section class="tab" id="tab-daily">
+  <div class="pagehead">
+    <div class="kicker">✦ The Candle Ritual ✦</div>
+    <h2>The Daily Grind</h2>
+    <p>Fifteen minutes, twice a day. This is where accounts are actually built.</p>
+  </div>
+
+  <div class="card" data-s="command points cp darklings forts chains dark keys">
+    <h4>⚡ Command Points — the engine</h4>
+    <div class="mechanic"><div class="m-title">Mechanic</div>
+      <p>CP caps at <strong>1,200</strong> and stops regenerating at cap — a full bar is wasted income. A darkling hit costs 50 CP (<strong>40 with Peacekeeping talents</strong>), and chaining attacks without returning home discounts each next hit (50 → 45 → … → 30). Higher-level targets pay better; <strong>Forts beat Patrols</strong> for reward density. CP items are wiped at season end — hoard for events, never past the season.</p></div>
+    <ul>
+      <li>Burn to just below cap every login; hold the big dumps for Strongest Lord darkling day.</li>
+      <li>AoE heroes can clip low-level darklings by accident — aim before you chain.</li>
+      <li><strong>Dark Keys:</strong> spend both daily on Darkling Guard chests (they cap at 5) — this is your Arcane Dust drip.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-s="daily checklist ritual queues gather sanctuary goblin tax">
+    <h4>🕯️ The Ritual (full version)</h4>
+    <ol>
+      <li><strong>Sanctuary sweep</strong> — hearts, poop, feed; spend every pet Warrant.</li>
+      <li><strong>Queues never idle</strong> — training, both research queues, builders.</li>
+      <li><strong>Gatherers out</strong> — every non-combat legion on a node (mana first).</li>
+      <li><strong>Burn CP</strong> — chain the highest darklings you can beat, or hit Forts with allies.</li>
+      <li><strong>Dark Keys ×2</strong> on Darkling Guard chests.</li>
+      <li><strong>Dailies &amp; events tab</strong> — ~100 gems/day plus event currencies for showing up.</li>
+      <li><strong>Alliance pass</strong> — help-all, donate tech, check the rally board.</li>
+      <li><strong>Tax + Goblin Merchant</strong> — collect tax late (it scales with the day's activity); buy all discounted speedups, reroll bad stock for 100 gems.</li>
+      <li><strong>Trials sweep</strong> — Burning Trials push, Behemoth Trials attempts, Dragon Trail Quick Loot.</li>
+    </ol>
+    <p style="color:var(--parchment-dim); font-size:0.9rem;"><em>Short on time? Your personalized plan (📜 My Plan) trims this to the essentials for your schedule.</em></p>
+  </div>
+
+  <div class="card" data-s="farm accounts league of order gathering windfall">
+    <h4>🌾 Farm accounts — the quiet weapon</h4>
+    <p>Every top player runs them. Extra characters on our server (character management → new character) that gather full-time and ship resources to your main — and later feed safe Merits during battle stages. <strong>League of Order</strong> is the standard farm faction (gathering bonus); keep 50k+ warhorse-capacity gatherers, level a gathering hero to 43+ for Windfall, and park farms inside alliance territory for the 25% node speed bonus. Your main then stops researching economy and goes full war.</p>
+  </div>
+</section>
+
+<!-- ================= GROWTH ================= -->
+<section class="tab" id="tab-growth">
+  <div class="pagehead">
+    <div class="kicker">✦ The Athenaeum ✦</div>
+    <h2>Growth: Research, Troops &amp; Spending</h2>
+    <p>The compounding decisions — get these right once and they pay forever.</p>
+  </div>
+
+  <div class="card" data-s="research order second queue honor hm8 military leadership conscription">
+    <h4>📚 Research, in the right order</h4>
+    <ol>
+      <li><strong>Second research queue first</strong> (Honor level 8) — it doubles throughput forever, and HM8 starts the daily free legendary token faucet. Gems go here before anything else.</li>
+      <li><strong>Military Leadership I &amp; II</strong> — up to +15% hero EXP from darklings; compounds across every CP you'll ever spend.</li>
+      <li><strong>Conscription</strong> — +10% training speed; pays for itself before every training stage.</li>
+      <li><strong>Rush forward, don't complete:</strong> research just enough per tier to unlock the next (the T4 → T5 path); come back for old nodes when income dwarfs their cost.</li>
+      <li><strong>Your main troop line</strong> gets priority among unit techs — the line your whole account multiplies.</li>
+      <li><strong>Economy nodes</strong> fill queue gaps (skip most of them once your farm accounts run).</li>
+      <li>Time every fat research to <em>finish during</em> a Strongest Lord Power-Up stage.</li>
+    </ol>
+  </div>
+
+  <div class="card" data-s="buildings troops training t4 t5 healing tiers">
+    <h4>🏗️ Buildings &amp; troops</h4>
+    <ul>
+      <li><strong>One combat troop line, all-in.</strong> Mixed-type marches waste your commander's buffs. Train the type your main pairing commands, nothing else.</li>
+      <li><strong>Barracks never idle</strong> — overnight queues, timed into event stages when one is near.</li>
+      <li><strong>T3 players:</strong> beeline T4 — it's the single biggest power jump available to you. <strong>T4 players:</strong> bank troops and start the T5 research path.</li>
+      <li>Keep cheap <strong>T1s for gathering</strong>; never spend real training time on farm hands.</li>
+      <li><strong>Heal, don't retrain.</strong> Healing Spring costs a fraction of fresh troops — retreat before troops die, shield before you sleep.</li>
+      <li>Upgrade the Alliance Center early (build/research help), and claim legion slots 4–5 the moment progression offers them.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-s="spending guide budget f2p growth fund monthly packs bundles gems">
+    <h4>💰 Spending — every budget, routed for maximum blood-per-buck</h4>
+    <p style="color:var(--parchment-dim); font-style:italic; margin-top:-4px;">Your personalized routing lives in 📜 My Plan. The universal rules:</p>
+    <div class="tblwrap"><table class="codex">
+      <tr><th>Budget</th><th>Buy, in order</th><th>Never</th></tr>
+      <tr><td class="name">🆓 F2P</td><td>Gems → 2nd builder → HM8 → season artifact draws → Goblin deals under 100 gems. Epic heroes (Waldyr, Gwanwyn, Eliana, Kregg) — their tokens flow free.</td><td>Gems on policies or cosmetic anything.</td></tr>
+      <tr><td class="name">🪙 Dabbler</td><td>Growth Fund (~€10, ~82k gems back — best deal in the game) → Monthly Pack. That's it; play F2P rules otherwise.</td><td>Impulse "value" bundles.</td></tr>
+      <tr><td class="name">💰 Investor</td><td>Growth Fund + Monthly Advanced + weekly HM/VIP shop clears + pop-up bundles after tier/hero unlocks.</td><td>Second copies of gem packs (the 2× bonus is first-buy only).</td></tr>
+      <tr><td class="name">👑 Warlord</td><td>All of the above + main-hero token packages + wheel events <em>when the featured hero is in your plan</em>.</td><td>Panic-buying mid-event — that money was supposed to be stockpiled weeks ago. Third-party top-up sites (account risk).</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card" data-s="honor membership hm levels gems priority">
+    <h4>🎖️ Honor (HM) milestones that matter</h4>
+    <ul>
+      <li><strong>HM8</strong> — second research queue + daily chosen legendary token. The wall every gem should climb first.</li>
+      <li>Weekly HM/VIP shop: hero tokens, speedups, and Regeneration Potions for the pet project.</li>
+      <li>Set the daily Honor token gift to your main hero and forget it exists.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= ROUTES ================= -->
+<section class="tab" id="tab-routes">
+  <div class="pagehead">
+    <div class="kicker">✦ The Two Roads ✦</div>
+    <h2>F2P &amp; Spender Playthroughs</h2>
+    <p>Same laws, different fuel. Pick your road and walk it phase by phase.</p>
+  </div>
+
+  <div class="card" data-s="two roads comparison f2p p2w shared laws money speed">
+    <h4>⚖️ One codex, two roads</h4>
+    <p>Money in Call of Dragons buys <em>speed</em>, never <em>skill</em>. Both roads obey the same laws: one march built deep, every token to one commander until Awakening, everything hoarded for Strongest Lord, heal — never retrain, and shields up when you sleep. The Free Road wins by patience and discipline; the Gold Road wins by converting euros into speedups and tokens <em>at the right moments</em>. A spender who ignores the laws loses to a F2P who follows them.</p>
+    <p style="font-size:0.9rem; color:var(--parchment-dim);">Not sure which road you're on? Forge your plan in <a href="#" onclick="startWizard();return false;">📜 My Plan</a> — it routes your exact budget.</p>
+  </div>
+
+  <details class="acc" id="acc-f2p-road" data-s="f2p free to play route playthrough guide phases epic heroes gems hm8 growth">
+    <summary><span class="em">🆓</span><span>The Free Road — full F2P playthrough<span class="sub">Zero euros · maximum discipline · the long game</span></span><span class="chev">▶</span></summary>
+    <div class="accbody">
+      <span class="tag tag-solo">F2P</span><span class="tag tag-pve">All phases</span>
+      <div class="tldr"><b>TL;DR</b>Epics are your legendaries, gems are your money — bank every one for the 2nd builder, then HM8. One march, one artifact, farm accounts for economy, and events are your only shop. Patience is the whale-killer.</div>
+
+      <h5>Phase 1 · Days 1–14: Foundations</h5>
+      <div class="timeline" style="margin-top:10px;">
+        <div class="day"><div class="day-label">Settle in</div><ul>
+          <li>Finish <strong>Road to Glory</strong> completely — it pays Kregg, tokens and keys that fund your first month.</li>
+          <li>Rush City Hall toward the march-slot and queue unlocks; keep every queue running from day one.</li>
+          <li>Build the epic core: <strong>Waldyr + Alwyn</strong> (magic) or <strong>Nico + Gwanwyn</strong> (marksman). Their tokens rain from events — they'll hit max long before any legendary would.</li>
+        </ul></div>
+        <div class="day"><div class="day-label">First gem law</div><ul>
+          <li>Every gem goes to the <strong>2nd builder</strong>, then the <strong>HM8 push</strong> (second research queue + a free daily legendary token, forever). Nothing else exists until HM8.</li>
+          <li>Set the daily Honor token to <strong>Liliya</strong> the moment you can, and never touch it again.</li>
+        </ul></div>
+      </div>
+
+      <h5>Phase 2 · Weeks 2–6: The engine</h5>
+      <div class="timeline" style="margin-top:10px;">
+        <div class="day"><div class="day-label">Troops &amp; tech</div><ul>
+          <li>Beeline <strong>T4 of one troop line</strong> — the biggest free power jump in the game. Research only what unlocks the next tier.</li>
+          <li>The daily ritual (🕯️ Daily) is your entire income: CP burned, keys spent, events tapped, Goblin cleared. Missing a day is the F2P version of losing money.</li>
+        </ul></div>
+        <div class="day"><div class="day-label">Economy outsourced</div><ul>
+          <li>Start <strong>farm account #1</strong> (League of Order) and let it do your gathering — your main stops researching economy and goes full war.</li>
+          <li>Pick <strong>one artifact</strong> and feed it every speck of Arcane Dust (Dark Keys daily, Trials shops).</li>
+        </ul></div>
+      </div>
+
+      <h5>Phase 3 · Mid-season: The legendary project</h5>
+      <div class="timeline" style="margin-top:10px;">
+        <div class="day"><div class="day-label">Liliya assembly</div><ul>
+          <li>Universal Legendary tokens + the HM8 daily faucet all point at <strong>Liliya</strong>. No splitting — a 5-5-5-5 Liliya behind your maxed epics beats two half-built legendaries.</li>
+          <li>Velyn from gold chests? He sits at <strong>5-1-1-1</strong> as deputy. Done.</li>
+        </ul></div>
+        <div class="day battle"><div class="day-label">Event economy</div><ul>
+          <li><strong>Strongest Lord is your payday</strong>: hoard speedups/CP/resources between events, spend only inside matching stages. Top-half finishes fund your account for the week.</li>
+          <li>Trial shops (Dragon Trail, Burning, Behemoth): epic tokens first, then Liliya tokens, dust always.</li>
+        </ul></div>
+      </div>
+
+      <h5>Phase 4 · Season end</h5>
+      <ul>
+        <li>Dump saved gems into the <strong>season-end artifact draws</strong> — the best F2P gem sink in the game.</li>
+        <li>Bank Universal tokens for Gen-2: tier data says Liliya, Madeline and Theia hold value across seasons; don't chase heroes the meta will replace.</li>
+      </ul>
+
+      <h5>The Free Road commandments</h5>
+      <ul>
+        <li>Never spin the wheel unless the featured hero is your plan's target. Never buy policies with gems (exception: pet hunters who want Administrative Excellence weigh it against HM progress). Never retrain what you could heal.</li>
+        <li>One march. One artifact. One legendary project at a time.</li>
+        <li>What this buys you: a genuinely competitive open-field march, elite-rally-filler status the officers fight over, and top-half event finishes — on €0.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="acc" id="acc-gold-road" data-s="p2w pay spender route playthrough whale investor growth fund monthly packs bundles wheel">
+    <summary><span class="em">👑</span><span>The Gold Road — spender playthrough<span class="sub">€25 → €150+/week · buying speed at the right moments</span></span><span class="chev">▶</span></summary>
+    <div class="accbody">
+      <span class="tag tag-shop">Spender</span><span class="tag tag-pvp">War-ready faster</span>
+      <div class="tldr"><b>TL;DR</b>Two subscriptions first (Growth Fund + Monthly), weekly HM/VIP shop clears, bundles bought <em>inside</em> scoring windows, and hero-token packages until your commander Awakens. The rest is the same discipline as F2P — money multiplies a plan, it never replaces one.</div>
+
+      <h5>Phase 1 · Day one: The only two "must-buys"</h5>
+      <ul>
+        <li><strong>Growth Fund (~€10)</strong> — pays back ~82,000 gems through milestones. Best euro-to-gem ratio in the game, nothing else is close.</li>
+        <li><strong>Monthly Advanced Pack</strong> — the daily drip that compounds. Together these outperform any flashy one-off bundle.</li>
+        <li>Gems still follow F2P law: 2nd builder → <strong>HM8</strong> → then HM ladder milestones (each adds shop stock and perks).</li>
+      </ul>
+
+      <h5>Phase 2 · The weekly rhythm (Nick's tier: €100–150)</h5>
+      <div class="timeline" style="margin-top:10px;">
+        <div class="day"><div class="day-label">Every week, in order</div><ul>
+          <li><strong>Clear the HM/VIP shop</strong>: hero tokens, speedups, Regeneration Potions for the pet project.</li>
+          <li><strong>Pop-up bundles after unlocks</strong> (new tier, new hero, CH milestone) are the best recurring value — budget ~30% flexible for them.</li>
+          <li><strong>War chest the rest.</strong> Unspent budget rolls into Strongest Lord week — buying during scoring stages double-dips: the items score points <em>and</em> the bundle often contains stage currency.</li>
+        </ul></div>
+        <div class="day"><div class="day-label">Token routing</div><ul>
+          <li><strong>Main-hero token packages beat generic bundles</strong> until Liliya is Awakened (5-5-5-5 at 40+).</li>
+          <li>Wheel events <strong>only when the featured legendary is in your plan</strong> — that's where Kinnara lives. Otherwise the house wins.</li>
+        </ul></div>
+        <div class="day battle"><div class="day-label">Where money actually converts to power</div><ul>
+          <li>Speedups spent inside <strong>Time to Act / SL stages</strong>, never casually.</li>
+          <li>Training capacity: money buys the T4→T5 upgrade festival during training stages (60 pts per upgrade).</li>
+          <li>A second legendary march (Madeline infantry for rallies/garrison) becomes correct <em>only after</em> your main Awakens — see the troop rule in Heroes.</li>
+        </ul></div>
+      </div>
+
+      <h5>Phase 3 · The trap list (where spenders burn money)</h5>
+      <ul>
+        <li><strong>Gem packs pay 2× on first purchase only</strong> — buying the same pack twice halves your value. Walk the ladder of first-buys instead.</li>
+        <li><strong>Third-party top-up sites</strong>: cheaper gems, real ban risk, on an account now worth hundreds of euros. Official store only.</li>
+        <li><strong>Panic-buying mid-event</strong> — if you're buying speedups during a stage you didn't prepare for, the plan failed two weeks ago. War chest, always.</li>
+        <li><strong>Buying troops you can't heal</strong> — dead T5s during a kill event are the most expensive item in the game.</li>
+      </ul>
+
+      <h5>What money can't buy</h5>
+      <p>Rally discipline, shield habits, showing up when the horn sounds — the things the Five Laws demand. The strongest account in a dead alliance loses to a coordinated warband every time. You're in the #1 alliance; the Gold Road's job is to make sure your power shows up worthy of it.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= WAR ROOM ================= -->
+<section class="tab" id="tab-war">
+  <div class="pagehead">
+    <div class="kicker">✦ The War Table ✦</div>
+    <h2>Alliance Doctrine</h2>
+    <p>How King Saleh's Knights fights — read it before your first war.</p>
+  </div>
+
+  <div class="card" data-s="alliance stats power members territories">
+    <h4>🏆 King Saleh's Knights at a glance</h4>
+    <div class="coin-row">
+      <div class="coin"><div class="amt">#1</div><div class="lbl">On the server</div></div>
+      <div class="coin"><div class="amt">208M+</div><div class="lbl">Alliance power</div></div>
+      <div class="coin"><div class="amt">132</div><div class="lbl">Knights</div></div>
+      <div class="coin"><div class="amt">25</div><div class="lbl">Territories</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-s="murder ball open field doctrine shields discipline">
+    <h4>⚔️ Field doctrine</h4>
+    <ul>
+      <li><strong>Murder-ball:</strong> we stack at the called pin and move as one blob. A lone march is a gift of Merits to the enemy — don't be the gift.</li>
+      <li><strong>Target calling:</strong> officers call focus targets; collapse on them together. Ten half-marches beat one hero.</li>
+      <li><strong>Shield discipline:</strong> shielded when offline during kill windows, no exceptions. An open city during Battle Stage feeds the enemy your week's training.</li>
+      <li><strong>Heal between engagements</strong> — hospitals win long wars; retrain queues lose them.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-s="behemoth rally discipline joining rules tanks">
+    <h4>🐉 Behemoth raid discipline</h4>
+    <ul>
+      <li>Join only with the <strong>heroes/troops the rally leader requests</strong> — comps are built around tank-first mechanics (see the Events playbook).</li>
+      <li>Tanks enter first and taunt. If you're not a tank, you wait for the pull.</li>
+      <li>Assigned to manastones? That's your whole job. Do it.</li>
+      <li>Farm the lair guards for Manastone buffs before darkling days.</li>
+      <li>Won behemoths = region buffs + a summonable war weapon. Donations of Mana train them — donate daily (member points cap 10k/day, 50k/week; the leaderboard sees you).</li>
+    </ul>
+  </div>
+
+  <div class="card" data-s="territory towers passes garrison slow build">
+    <h4>🏰 Territory &amp; garrison</h4>
+    <ul>
+      <li>Territory pushes: always send the requested <strong>slow-build troop</strong> — near-free member points for you, real territory for us.</li>
+      <li>Garrison passes/strongholds only when called, with tank pairings (Madeline/Garwood class), never with your glass cannons.</li>
+      <li>Nodes inside our territory gather 25% faster — camp your farms here.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-s="communication discord officers help">
+    <h4>🗣️ Communication</h4>
+    <ul>
+      <li>War pins and rally calls outrank everything in this codex — <strong>officers' live calls are law.</strong></li>
+      <li>Our comms hubs (Discord, WhatsApp, Telegram and more) are pinned on the <a href="#" onclick="showTab('alliance');return false;">📯 Alliance board</a> — join at least one.</li>
+      <li>Stuck, broke, or confused? Ask in alliance chat. The only wrong question is the one that costs us a rally because you guessed.</li>
+      <li>Got knowledge? Feed the codex in <a href="#" onclick="showTab('contribute');return false;">✍️ Contribute</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= ALLIANCE BOARD ================= -->
+<section class="tab" id="tab-alliance">
+  <div class="pagehead">
+    <div class="kicker">✦ The Family Board ✦</div>
+    <h2>Alliance Decrees &amp; Posts</h2>
+    <p>Word from our own officers — mirrored from in-game mail, credited to those who wrote it.</p>
+  </div>
+
+  <div class="card" data-s="alliance overview death family dswk king saleh knights dustotter forgotten lands motto">
+    <h4>🩸 [DSWK] King Saleh's Knights · part of the DW乂 Death Family</h4>
+    <div class="statline">
+      <span class="chip">Leader <b>DW乂 Dustotter</b></span>
+      <span class="chip">Power <b>208.4M</b></span>
+      <span class="chip">Knights <b>132 / 133</b></span>
+      <span class="chip">Territories <b>25</b></span>
+      <span class="chip">Alliance Gifts <b>Lv 17</b></span>
+      <span class="chip">Region <b>Forgotten Lands</b></span>
+    </div>
+    <p class="mottoline">— Long Live The Death Family —</p>
+    <p style="font-size:0.9rem; color:var(--parchment-dim);">The posts below are transcribed from alliance mail so nothing gets buried in the in-game inbox — full credit to the officers who wrote them. Spot an expired code or a dead link? Flag it in <a href="#" onclick="showTab('contribute');return false;">✍️ Contribute</a>.</p>
+  </div>
+
+  <div class="card post" data-s="sand glizzie meta war pet sand lizard tatithegoat stone aura tranquility divine blessing healing build">
+    <div class="byline">
+      <div class="sigil red">TT<img src="img/tatithegoat.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+      <div><div class="who">[DSWK] TaTiTheGoat</div><div class="when">To all alliance members · 13 Aug 2026, 18:58</div></div>
+    </div>
+    <h4 style="margin-top:0;">🦎 "Sand Glizzie meta" — the war-pet call</h4>
+    <p>With war pets arriving on our server, TaTi's answer to "which pet, which skills?" is simple: <strong>the Sand Lizard</strong>. Used right, it's extremely good, providing a ton of healing.</p>
+    <h5>Stats that matter</h5>
+    <p><strong>Intelligence, Luck, Agility, Strength and Spirit</strong> — it's crucial to have at least some of these rolled high. You don't need all of them at S-grade though; in TaTi's words, "that's for the whales :D".</p>
+    <h5>The skill build</h5>
+    <p><strong>Stone Aura · Advanced Stone Aura · Tranquility · Divine Blessing · Great Care · Outbursts of Rage · Pure Strength · Interruption</strong></p>
+    <p>The build centers on healing great amounts of troops while in combat — and it works on <strong>every troop type</strong>.</p>
+    <div class="tldr"><b>Codex note</b>This post is now official doctrine — the full build with capture strategy, grade-checking and assembly steps lives in the <a href="#" onclick="showTab('pets');return false;">🐾 Pets tab</a>.</div>
+  </div>
+
+  <div class="card post" data-s="gift codes giftcode vutai codvip sssvip league2026 redeem settings">
+    <div class="byline">
+      <div class="sigil">VT<img src="img/vutai.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+      <div><div class="who">DW乂 VuTai</div><div class="when">Alliance decree · 8 Aug 2026, 20:01</div></div>
+    </div>
+    <h4 style="margin-top:0;">🎁 Gift codes</h4>
+    <p>As posted: <code>CODVIP6666-8888-9999</code> · <code>SSSVIP6666-7777-8888</code> · <code>LEAGUE2026</code>. Read each line as one code per prefix + number. Tap a chip to copy it:</p>
+    <p style="margin-bottom:4px;">
+      <span class="codechip" onclick="copyCode(this)">CODVIP6666</span><span class="codechip" onclick="copyCode(this)">CODVIP8888</span><span class="codechip" onclick="copyCode(this)">CODVIP9999</span>
+      <span class="codechip" onclick="copyCode(this)">SSSVIP6666</span><span class="codechip" onclick="copyCode(this)">SSSVIP7777</span><span class="codechip" onclick="copyCode(this)">SSSVIP8888</span>
+      <span class="codechip" onclick="copyCode(this)">LEAGUE2026</span>
+    </p>
+    <h5>How to redeem</h5>
+    <p>Tap your avatar → <strong>Settings → Gift Code</strong> → paste → claim. Codes expire without warning, so redeem the day you see them. If a split code doesn't take, try the full line exactly as written in the mail.</p>
+  </div>
+
+  <div class="card post" data-s="join comms discord whatsapp telegram element roblox dustotter links">
+    <div class="byline">
+      <div class="sigil">DU<img src="img/dustotter.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+      <div><div class="who">DW乂 Dustotter</div><div class="when">Alliance decree · 10 Aug 2026, 12:48</div></div>
+    </div>
+    <h4 style="margin-top:0;">📣 "Join" — the Family's comms</h4>
+    <blockquote>When we are getting cooked in wars and other special events, it's very important that I can tell you when I need your help here on this game.</blockquote>
+    <p>Join at least one of these — <strong>we are stronger when we are together</strong>:</p>
+    <div class="linkrow">
+      <a class="linkbtn" href="https://discord.gg/X7sHQbPSZ8" target="_blank" rel="noopener">💬 Discord</a>
+      <a class="linkbtn" href="https://tinyurl.com/wa1mi" target="_blank" rel="noopener">🟢 WhatsApp</a>
+      <a class="linkbtn" href="https://t.me/DeathFamilyCOD" target="_blank" rel="noopener">✈️ Telegram</a>
+      <a class="linkbtn" href="https://bio.link/dnw" target="_blank" rel="noopener">🎮 Roblox</a>
+      <a class="linkbtn" href="https://bio.link/dnw" target="_blank" rel="noopener">🔐 Element</a>
+    </div>
+    <p style="font-size:0.85rem; color:var(--parchment-dim); margin-top:12px;">War pins in these channels outrank everything in this codex — officers' live calls are law.</p>
+  </div>
+
+  <div class="card post" data-s="achievements coordinates vutai x429 y342 map pin">
+    <div class="byline">
+      <div class="sigil">VT<img src="img/vutai.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+      <div><div class="who">DW乂 VuTai</div><div class="when">Alliance decree · 8 Aug 2026</div></div>
+    </div>
+    <h4 style="margin-top:0;">📍 "Achievements" — pinned coordinates</h4>
+    <p>Two achievements at <strong>X:429 Y:342</strong>. Open the full decree in the in-game Alliance mail for the details before you march.</p>
+  </div>
+
+  <div class="bounty"><b>📜 Missing decrees:</b> VuTai's <em>City Hall Level Requirements</em> table and Dustotter's <em>UTC</em> decree only exist in-game right now. Got the full text? Drop it in <a href="#" onclick="showTab('contribute');return false;">✍️ Contribute</a> and it gets engraved here — with your name on the assist.</div>
+</section>
+
+<!-- ================= CONTRIBUTE ================= -->
+<section class="tab" id="tab-contribute">
+  <div class="pagehead">
+    <div class="kicker">✦ The Round Table ✦</div>
+    <h2>Contribute to the Codex</h2>
+    <p>Veterans — your scars are worth more than any wiki. Engrave them here.</p>
+  </div>
+
+  <div class="card" data-s="bounty board wanted knowledge burning trials">
+    <h4>🏆 Bounty board — knowledge we want most</h4>
+    <div class="bounty"><b>Burning Trials, stage by stage:</b> your legions, hero levels and the trick that broke each wall stage.</div>
+    <div class="bounty"><b>Elite behemoth comps that worked on OUR server:</b> exact rally line-ups, who tanked, what wiped runs.</div>
+    <div class="bounty"><b>Strongest Lord battle-stage tactics:</b> target types that paid best, shield timings, merit farming routes.</div>
+    <div class="bounty"><b>Spending receipts:</b> which packs actually felt worth it at your budget level.</div>
+    <div class="bounty"><b>Alliance board decrees:</b> the full text of VuTai's City Hall requirements and Dustotter's UTC decree.</div>
+  </div>
+
+  <div class="card">
+    <h4>✍️ Add your knowledge</h4>
+    <label class="f">Your in-game name</label>
+    <input type="text" id="c_name" placeholder="Credited in the next edition" maxlength="30">
+    <label class="f">Which section is this for?</label>
+    <select id="c_section">
+      <option>Burning Trials</option>
+      <option>Behemoth Trials</option>
+      <option>Behemoth Raids</option>
+      <option>Dragon Trail</option>
+      <option>Trial of Light</option>
+      <option>Strongest Lord</option>
+      <option>Recurring events</option>
+      <option>Heroes &amp; pairings</option>
+      <option>War pets</option>
+      <option>F2P / spender routes</option>
+      <option>Daily ritual</option>
+      <option>Growth &amp; spending</option>
+      <option>War Room / doctrine</option>
+      <option>Alliance board</option>
+      <option>Something new — add a section</option>
+    </select>
+    <label class="f">Your contribution</label>
+    <textarea id="c_text" placeholder="Write it like you'd explain it to a new recruit. Stage numbers, hero levels, exact comps — details are the value."></textarea>
+    <label class="f">Screenshots (optional)</label>
+    <div class="dropzone" onclick="document.getElementById('c_shots').click()">📸 Attach proof / examples</div>
+    <input type="file" id="c_shots" accept="image/*" multiple style="display:none">
+    <div class="shotgrid" id="c_shotgrid"></div>
+    <div class="btnrow">
+      <button class="btn btn-gold" onclick="addSuggestion()">Add to the board</button>
+    </div>
+  </div>
+
+  <div class="card" id="liveBoardCard" style="display:none;">
+    <h4>🌍 The living board <span id="liveCount" style="color:var(--parchment-dim); font-family:'Spectral',serif; font-weight:400; font-size:0.85rem;"></span></h4>
+    <p style="color:var(--parchment-dim); font-size:0.9rem;">Officer-approved tips from the whole warband. They also appear inside their matching guide sections, marked as <em>Knights' field notes</em>.</p>
+    <label class="f">Filter by section</label>
+    <select id="liveFilter"><option value="">All sections</option></select>
+    <div id="liveList" style="margin-top:12px;"><p style="font-style:italic; color:var(--parchment-dim);">Loading the board…</p></div>
+  </div>
+
+  <div class="card" id="officerCard">
+    <h4>🗝️ Officer's desk</h4>
+    <div id="offLogin">
+      <p style="color:var(--parchment-dim); font-size:0.9rem;">Officers only — polish, sort and publish pending tips. Members can ignore this box.</p>
+      <label class="f">Officer email</label>
+      <input type="text" id="offEmail" placeholder="officer@…" autocomplete="username">
+      <label class="f">Password</label>
+      <input type="password" id="offPass" placeholder="••••••••" autocomplete="current-password">
+      <div class="btnrow"><button class="btn btn-ghost btn-small" onclick="officerLogin()">Sign in</button></div>
+    </div>
+    <div id="offPanel" style="display:none;">
+      <p style="font-size:0.9rem;">Signed in as <b id="offWho" style="color:var(--gold-bright);"></b> · <a href="#" onclick="officerLogout();return false;">sign out</a></p>
+      <h5>Awaiting judgement <span id="pendCount"></span></h5>
+      <div id="pendingList"><p style="font-style:italic; color:var(--parchment-dim);">Nothing pending.</p></div>
+      <h5 style="margin-top:20px;">📯 Decree of the week</h5>
+      <p style="font-size:0.85rem; color:var(--parchment-dim);">Shows as a banner at the top of the codex for every member, instantly — no re-upload needed. Use it for event calls, rally times, urgent orders.</p>
+      <textarea id="decreeText" placeholder="e.g. Strongest Lord starts Tuesday — hoard speedups, shields up during Battle stage!"></textarea>
+      <div class="btnrow">
+        <button class="btn btn-gold btn-small" onclick="postDecree()">📯 Post decree</button>
+        <button class="btn btn-ghost btn-small" onclick="clearDecree()">Take down</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="offlineOutbox">
+    <h4>📬 Pending contributions <span id="sugCount" style="color:var(--parchment-dim); font-family:'Spectral',serif; font-weight:400; font-size:0.85rem;">(0)</span></h4>
+    <p style="color:var(--parchment-dim); font-size:0.9rem;" id="outboxNote">This edition isn't connected to the live board yet, so tips live only in this open page — send them to Nick with a button below.</p>
+    <div id="sugList"><p style="font-style:italic; color:var(--parchment-dim);">Nothing yet. Be the first name engraved in the next edition.</p></div>
+    <div class="btnrow">
+      <button class="btn btn-ghost btn-small" onclick="copySuggestions()">📋 Copy all for Discord/WhatsApp</button>
+      <button class="btn btn-ghost btn-small" onclick="mailSuggestions()">📧 Email to Nick</button>
+      <button class="btn btn-ghost btn-small" onclick="downloadSuggestions()">💾 Download as file (incl. screenshots)</button>
+    </div>
+  </div>
+
+  <div class="card" data-s="how updates work editions">
+    <h4>🔁 How the codex gets updated</h4>
+    <p>Two speeds. <strong>Fast:</strong> tips you submit here go to the officers, who can tidy the wording and re-file the section before publishing; the approved version then appears for the whole alliance instantly — on the living board (grouped by section) and inside the matching guide section as <em>Knights' field notes</em>. <strong>Deep:</strong> Nick periodically bakes the best field notes into the codex text itself and ships a new edition. Your name goes on what you taught us. Reading an old edition? Ask for the latest in alliance chat.</p>
+  </div>
+</section>
+
+<!-- SECTIONS-ANCHOR -->
+
+</div><!-- /wrap -->
+
+<footer id="codexfooter">
+  <strong style="font-family:'Cinzel',serif; color:var(--gold-bright);">The Warband Codex</strong> · curated by Nick for King Saleh's Knights · v2.0 (live board) — August 2026<br>
+  <span style="font-family:'Cinzel',serif; color:#ff8a96; letter-spacing:0.15em; text-transform:uppercase; font-size:0.78rem;">Long Live The Death Family</span><br>
+  <span class="srclist">Alliance board posts credited to their authors: TaTiTheGoat, VuTai &amp; Dustotter. Cross-checked sources: AllClash (tier list & pairings, Gen 1–6) · COD.Guide (events, behemoths, F2P, Dragon Trail, Trial of Light) · CallofDragonsGuides.com (Aug 2026 tier list, Strongest Lord, patch 1.0.32) · Theria Games (behemoth mechanics) · cod.guide &amp; AllClash war-pet guides (pet mechanics, attribute grades, pet tier data) · official patch notes · YouTube creator guides (behemoth raid series, Dragon Trail &amp; Trial of Light breakdowns).</span><br><br>
+  <em>Master this codex and the leaderboard isn't a hope — it's a schedule.</em>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ The Warband Codex engine — no data ever leaves this page ============ */
+var state = { profile:null, shots:[], cShots:[], suggestions:[] };
+
+/* ================================================================
+   LIVE BOARD CONFIG — officers only.
+   Paste your Firebase web-app config values inside the quotes below
+   (Firebase console → Project settings → Your apps → Web app).
+   Leave empty = codex runs in offline mode (tips via copy/email).
+   =========== PASTE-CONFIG-START =========== */
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBIgYj7NBfbktE6gTGnw59Tpo1DLd-OPTo",
+  authDomain: "warband-codex.firebaseapp.com",
+  projectId: "warband-codex",
+  storageBucket: "warband-codex.firebasestorage.app",
+  messagingSenderId: "273521516116",
+  appId: "1:273521516116:web:5d3d41ef61bb4899bc57c1"
+};
+/* =========== PASTE-CONFIG-END =========== */
+
+/* ---------- helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toast(msg){
+  var t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._tm); t._tm=setTimeout(function(){t.classList.remove('show');},2600);
+}
+
+/* ---------- tabs ---------- */
+function showTab(name){
+  var secs=document.querySelectorAll('section.tab');
+  for(var i=0;i<secs.length;i++) secs[i].classList.remove('active');
+  var tgt=$('tab-'+name); if(tgt) tgt.classList.add('active');
+  var btns=document.querySelectorAll('.tabbtn');
+  for(var j=0;j<btns.length;j++) btns[j].classList.toggle('active', btns[j].getAttribute('data-tab')===name);
+  window.scrollTo({top:0});
+}
+document.querySelectorAll('.tabbtn').forEach(function(b){
+  b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab')); });
+});
+function startWizard(){
+  showTab('plan'); $('wizard').style.display='block'; wizNext(1);
+  if(state.profile) prefillWizard();
+}
+
+/* ---------- wizard ---------- */
+var HEROES = [
+  ['Liliya','L'],['Velyn','L'],['Kinnara','L'],['Madeline','L'],['Garwood','L'],
+  ['Emrys','L'],['Bakshi','L'],['Nico','L'],['Hosk','L'],['Atheus','L'],['Theia','L'],['Indis','L'],
+  ['Waldyr','E'],['Alwyn','E'],['Gwanwyn','E'],['Kregg','E'],['Eliana','E'],['Bakhar','E'],['Alistair','E'],['Nika','E']
+];
+var HERO_RARITY={};
+for(var _hr=0;_hr<HEROES.length;_hr++) HERO_RARITY[HEROES[_hr][0]]=HEROES[_hr][1];
+function heroAv(name, big){
+  var slug=String(name).toLowerCase().replace(/[^a-z0-9]/g,'');
+  var ep=HERO_RARITY[name]==='E'? ' ep':'';
+  return '<span class="hav'+ep+(big?' lg':'')+'"><b>'+esc(String(name).slice(0,2))+'</b>'+
+    '<img src="img/'+slug+'.png" alt="" loading="lazy" onerror="this.style.display=\'none\'"></span>';
+}
+(function buildChips(){
+  var box=$('f_heroes'), html='';
+  for(var i=0;i<HEROES.length;i++){
+    html+='<div class="hchip" data-h="'+HEROES[i][0]+'">'+heroAv(HEROES[i][0])+HEROES[i][0]+'<span class="r">'+HEROES[i][1]+'</span></div>';
+  }
+  box.innerHTML=html;
+  box.addEventListener('click', function(e){
+    var c=e.target.closest('.hchip'); if(c) c.classList.toggle('sel');
+  });
+})();
+document.querySelectorAll('.choicegrid').forEach(function(g){
+  g.addEventListener('click', function(e){
+    var c=e.target.closest('.choice'); if(!c) return;
+    g.querySelectorAll('.choice').forEach(function(x){x.classList.remove('sel');});
+    c.classList.add('sel');
+  });
+});
+function wizNext(n){
+  for(var i=1;i<=4;i++){
+    $('ws'+i).classList.toggle('active', i===n);
+    $('sd'+i).classList.toggle('done', i<=n);
+  }
+  var w=$('wizard'); if(w.style.display==='none') w.style.display='block';
+  w.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function pick(gid){ var s=$(gid).querySelector('.choice.sel'); return s? s.getAttribute('data-v') : null; }
+function setPick(gid,v){
+  $(gid).querySelectorAll('.choice').forEach(function(c){ c.classList.toggle('sel', c.getAttribute('data-v')===v); });
+}
+function prefillWizard(){
+  var p=state.profile;
+  $('f_name').value=p.name||''; setPick('f_faction',p.faction); setPick('f_power',p.power);
+  setPick('f_tier',p.tier); setPick('f_spend',p.spend); setPick('f_activity',p.activity);
+  setPick('f_focus',p.focus); setPick('f_pref',p.pref);
+  setPick('f_farms',p.farms); setPick('f_pet',p.pet);
+  $('f_notes').value=p.notes||'';
+  $('f_heroes').querySelectorAll('.hchip').forEach(function(c){
+    c.classList.toggle('sel', (p.heroes||[]).indexOf(c.getAttribute('data-h'))>=0);
+  });
+  state.shots=(p.shots||[]).slice(); renderShots('shotgrid', state.shots);
+}
+
+/* ---------- screenshots (compressed in-browser) ---------- */
+function compressImage(file, cb){
+  var r=new FileReader();
+  r.onload=function(ev){
+    var img=new Image();
+    img.onload=function(){
+      var max=900, w=img.width, h=img.height;
+      if(w>max||h>max){ var k=Math.min(max/w,max/h); w=Math.round(w*k); h=Math.round(h*k); }
+      var cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+      cv.getContext('2d').drawImage(img,0,0,w,h);
+      cb(cv.toDataURL('image/jpeg',0.72));
+    };
+    img.src=ev.target.result;
+  };
+  r.readAsDataURL(file);
+}
+function wireShots(inputId, gridId, arr, cap){
+  var inp=$(inputId); cap=cap||8;
+  inp.addEventListener('change', function(){
+    var files=Array.prototype.slice.call(inp.files||[]);
+    files.forEach(function(f){
+      if(arr.length>=cap){ toast('Max '+cap+' screenshots'); return; }
+      compressImage(f, function(url){ arr.push(url); renderShots(gridId, arr); });
+    });
+    inp.value='';
+  });
+}
+function renderShots(gridId, arr){
+  var g=$(gridId), html='';
+  for(var i=0;i<arr.length;i++){
+    html+='<div class="shot"><img src="'+arr[i]+'" alt="screenshot"><div class="rm" data-i="'+i+'" data-g="'+gridId+'">✕</div></div>';
+  }
+  g.innerHTML=html;
+  g.querySelectorAll('.rm').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      arr.splice(parseInt(btn.getAttribute('data-i'),10),1); renderShots(gridId, arr);
+    });
+  });
+}
+wireShots('f_shots','shotgrid',state.shots,8);
+wireShots('c_shots','c_shotgrid',state.cShots,3);
+
+/* ---------- knowledge base for the engine ---------- */
+var PAIRINGS=[
+ {lead:'Liliya',dep:'Velyn',type:'magic',rank:50,label:'S+ · Open field',
+  why:'Fire AoE + freeze/crit support — the strongest Season-1 pairing in the game.',
+  build:'Liliya leads. Push her to 5-5-5-5 → Awakening; Velyn 5-1-1-1 as deputy. Talents: Skills/Magic for war, Peacekeeping while farming. Artifact: Infernal Flame (swap it out vs Behemoths — status immunity).'},
+ {lead:'Liliya',dep:'Waldyr',type:'magic',rank:40,label:'S · Open field / PvE',
+  why:'Waldyr’s debuff bombing stacks with Liliya’s burn for cheap, reliable damage.',
+  build:'Liliya leads, same build as above. Waldyr 5-1-1-1 — his epic tokens flow freely from events.'},
+ {lead:'Liliya',dep:'Alwyn',type:'magic',rank:30,label:'A · Open field',
+  why:'Alwyn’s awakening amplifies Liliya’s Scorch for extra DOT and control.',
+  build:'Liliya leads. Alwyn first-skill first. A stopgap until Velyn or Waldyr is ready.'},
+ {lead:'Waldyr',dep:'Alwyn',type:'magic',rank:20,label:'B · F2P core',
+  why:'All-epic mage march — tokens rain from events, and it still trades up in Season 1.',
+  build:'Waldyr leads (Magic/Skill talents). Perfect while you assemble legendaries.'},
+ {lead:'Kinnara',dep:'Nico',type:'marksman',rank:40,label:'S · Open field / behemoth DPS',
+  why:'Kinnara is S+ control; Nico’s 1st skill buffs whoever commands him.',
+  build:'Kinnara leads, Precision talents. Her tokens live in wheel events — plan gems/spend around them.'},
+ {lead:'Nico',dep:'Gwanwyn',type:'marksman',rank:28,label:'A · Early game / farming',
+  why:'Gwanwyn is the F2P peacekeeping queen — stable AoE and cheap epic tokens.',
+  build:'Nico leads early; Peacekeeping talents while farming darklings all day.'},
+ {lead:'Madeline',dep:'Nika',type:'infantry',rank:40,label:'S · Front line / rally / garrison',
+  why:'The Shield of Thorns: +35% counter damage, splash when low. Our standard wall.',
+  build:'Madeline leads, defense/counter talents. The march behemoth raids want first.'},
+ {lead:'Madeline',dep:'Garwood',type:'infantry',rank:32,label:'A · Tanking / garrison',
+  why:'Highest damage-soak in the version — shields plus healing, near-unkillable.',
+  build:'Madeline leads. This is the taunt-tank comp for behemoths and passes.'},
+ {lead:'Garwood',dep:'Eliana',type:'infantry',rank:22,label:'B · Garrison / support',
+  why:'Heal-loop + 30% DEF. No kill power; exists to not die while others kill.',
+  build:'Garrison duty and city defense. Cheap to run.'},
+ {lead:'Nika',dep:'Bakhar',type:'infantry',rank:18,label:'B · Early F2P wall',
+  why:'Accessible early tanking while Madeline assembles.',
+  build:'Nika leads. Replace the deputy as better options arrive.'},
+ {lead:'Bakshi',dep:'Emrys',type:'cavalry',rank:32,label:'A · Mobility / harassment',
+  why:'Fast skill-damage burst: snipe gatherers, cap flags, chase stragglers, farm darklings.',
+  build:'Bakshi leads for skill damage; speed talents. The scalpel next to the murder-ball.'},
+ {lead:'Emrys',dep:'Alistair',type:'cavalry',rank:20,label:'B · Rally filler',
+  why:'Budget cavalry with rally utility while Bakshi levels.',
+  build:'Emrys leads. Fine as a 3rd/4th march, not a main.'}
+];
+var BUDGETS={
+ f2p:{t:'🆓 Free-to-play routing',items:[
+  'Gems, in order: <b>2nd builder → HM8</b> (second research queue + daily legendary token) → season-end artifact draws → Goblin Merchant deals under 100 gems.',
+  'Heroes: all-in on epics — <b>Waldyr, Gwanwyn, Eliana, Kregg</b> — their tokens complete for free. Bank Universal Legendary tokens for ONE legendary later.',
+  'Never buy policies with gems. Never spin Lucky Wheel unless the featured hero is your plan’s target.']},
+ low:{t:'🪙 Dabbler routing (under €25/wk)',items:[
+  '<b>Growth Fund first (~€10)</b> — ~82,000 gems back through milestones, the best deal in the game.',
+  'Then the basic <b>Monthly Pack</b> for the daily drip.',
+  'Everything else: follow the F2P gem routing — your money buys the two subscriptions, your gems buy HM8.']},
+ mid:{t:'💰 Investor routing (€25–100/wk)',items:[
+  '<b>Growth Fund + Monthly Advanced</b> as the base.',
+  '<b>Weekly HM/VIP shop clear</b>: hero tokens, speedups, Regeneration Potions.',
+  'Keep ~30% flexible for <b>pop-up bundles</b> after tier/hero unlocks — the best recurring value in the store.',
+  'Skip second copies of gem packs (2× bonus is first-buy only).']},
+ high:{t:'👑 Warlord routing (€100+/wk)',items:[
+  'Base: Growth Fund + Monthly Advanced + full weekly HM/VIP clears.',
+  '<b>Main-hero token packages</b> outrank generic bundles until your lead hero is Awakened (5-5-5-5 at 40+).',
+  '<b>Wheel events only when the featured hero is in your plan</b> (e.g. Kinnara).',
+  'Hold a war chest for Strongest Lord weeks — event spending should be stockpiled, never panic-bought.',
+  'Official store only — third-party top-ups risk an account now worth protecting.']}
+};
+var CHECKLISTS={
+ casual:['Sanctuary sweep: hearts, poop, feed + spend pet Warrants','All queues running: training, research ×2, builder','All spare legions gathering (mana first)','Burn CP below cap on the biggest darklings you can chain','Spend both Dark Keys · claim dailies & event chests','Alliance: help-all + donate tech'],
+ regular:['Sanctuary sweep + all pet Warrants on your target species','Queues never idle: training, research ×2, builders','Gatherers out on mana nodes (alliance territory = +25%)','Chain darklings to burn CP below cap (Forts with allies > Patrols)','Dark Keys ×2 on Darkling Guard chests','Dailies & events tab (~100 gems/day) + event currencies','Alliance pass: help-all, donate tech, check rally board','Tax late in session + clear Goblin Merchant speedups','Trials sweep: Burning Trials push · Behemoth Trials attempts · Dragon Trail Quick Loot'],
+ hardcore:['Sanctuary sweep + all Warrants hunting your target pet species','Queues never idle — time big finishes into event stages','Gatherers on mana nodes; rotate farm accounts & ship resources','Full CP chain-clear: highest darklings, Fort groups with allies','Dark Keys ×2 + hunt Dark Creatures for extra Arcane Dust','Dailies, events tab, and every claimable milestone','Alliance: help-all, donate tech, join every rally on the board','Tax + Goblin Merchant (reroll bad stock for 100 gems)','Trials sweep: Burning Trials wall attempt · Behemoth Trials · Dragon Trail 3-star reruns','Farm behemoth-lair guards for Manastones before darkling days','Check tomorrow’s events → pre-queue training/research to land inside them']
+};
+var TIERS={
+ t3:{h:'T3 → your road to T4',txt:'Beeline the Academy path to <b>T4 of your main troop line</b> — nothing else you can do adds more power. Research only what unlocks the next tier; skip completionism. Bank speedups for the final push and time it into a Strongest Lord Power-Up or Time to Act window.'},
+ t4:{h:'T4 → consolidate, then reach for T5',txt:'Train <b>only your main line’s T4s</b> and start the T5 research path. Bank a fat stock of T4s: during Strongest Lord training stages, <b>upgrading T4 → T5 pays 60 pts each</b> — the most efficient score in the game once T5 unlocks.'},
+ t5:{h:'T5 → the upgrade economy',txt:'Your play is volume + upgrades: keep T4 stock flowing so every training event becomes a 60-pts-per-unit upgrade festival. Your kills also bleed enemies harder — T5 marches are what the murder-ball forms around.'}
+};
+var FOCUS={
+ pvp:{h:'🗡️ Front-line fighter',txt:'Run war talents by default and Peacekeeping only on farm days. Your shield discipline is doctrine: shielded when offline during kill windows, every time. In Battle stages you move with the ball and feast on gatherers and stragglers.'},
+ rally:{h:'🎯 Rally joiner / filler',txt:'Your job: the <b>exact</b> comp the leader requests, full march, healed, on time. Deputy = capacity. Keep one tank march (Madeline-class) and one damage march ready so you can fill either seat within a minute of the call.'},
+ eco:{h:'🌾 Builder / gatherer',txt:'You win wars before they start: max gathering heroes (level 43+ for Windfall), camp nodes inside our territory (+25%), run farm accounts, and feed the alliance storehouse. During gathering stages you are the score.'},
+ unsure:{h:'🤷 Finding your seat',txt:'Default to rally-filler discipline (it teaches everything), farm darklings daily, and watch what you enjoy. Tell an officer — we place people, nobody grinds alone here.'}
+};
+var FACTION_NOTES={
+ 'Springwardens':'Springwardens lean into healing and forest mobility — lovely for sustain marches.',
+ 'Wilderburg':'Wilderburg’s aggression bonuses suit fighters — lean into open-field brawling.',
+ 'League of Order':'League of Order’s economy edge makes it the standard farm-account faction — your main still fights just fine.'
+};
+
+/* ---------- the engine ---------- */
+function recommendPairings(p){
+  var owned=p.heroes||[], list=[];
+  for(var i=0;i<PAIRINGS.length;i++){
+    var pr=PAIRINGS[i], s=pr.rank;
+    var ol=owned.indexOf(pr.lead)>=0, od=owned.indexOf(pr.dep)>=0;
+    if(ol) s+=25; if(od) s+=15;
+    if(p.pref && p.pref!=='unsure' && pr.type===p.pref) s+=20;
+    if(p.spend==='f2p' && pr.rank<=28) s+=10;
+    list.push({pr:pr, s:s, ol:ol, od:od});
+  }
+  list.sort(function(a,b){return b.s-a.s;});
+  return list.slice(0,3);
+}
+function fitLabel(r){
+  if(r.ol&&r.od) return '<span class="fit-both">✔ You own both — build this now</span>';
+  if(r.ol) return '<span class="fit-partial">◐ You own '+r.pr.lead+' — chase '+r.pr.dep+'’s tokens</span>';
+  if(r.od) return '<span class="fit-partial">◐ You own '+r.pr.dep+' — chase '+r.pr.lead+'’s tokens</span>';
+  return '<span class="fit-none">◇ Growth target — start collecting these tokens</span>';
+}
+function forgePlan(){
+  var p={
+    name: $('f_name').value.trim()||'Knight',
+    faction: pick('f_faction'), power: pick('f_power'), tier: pick('f_tier')||'t4',
+    spend: pick('f_spend')||'f2p', activity: pick('f_activity')||'regular',
+    focus: pick('f_focus')||'unsure', pref: pick('f_pref')||'unsure',
+    farms: pick('f_farms')||'none', pet: pick('f_pet')||'none',
+    heroes: Array.prototype.map.call($('f_heroes').querySelectorAll('.hchip.sel'), function(c){return c.getAttribute('data-h');}),
+    notes: $('f_notes').value.trim(), shots: state.shots.slice(),
+    made: new Date().toISOString().slice(0,10)
+  };
+  state.profile=p;
+  renderPlan(); $('wizard').style.display='none';
+  $('planLock').style.display='none';
+  showTab('plan'); toast('⚒ Battle plan forged, '+p.name+'!');
+}
+var POWERTXT={under1m:'Under 1M',['1to3m']:'1M – 3M',['3to10m']:'3M – 10M',over10m:'10M+'};
+var SPENDTXT={f2p:'Free to play',low:'Dabbler',mid:'Investor',high:'Warlord'};
+/* ---------- plan knowledge: talents, artifacts, pets, farms, phases ---------- */
+var ARTI={
+ magic:'Artifact: <b>Infernal Flame</b> — the mage king. Feed it every speck of Arcane Dust to 40 before touching a second piece. ⚠ Its Scorch-trigger goes dead against Behemoths (status immunity) — swap to a flat-damage artifact for raids and trials, swap back after.',
+ marksman:'Artifact: your best flat ATK / skill-damage piece, dusted to 40 before anything else. Flat damage never goes dead — status-trigger artifacts do (Behemoths are immune).',
+ infantry:'Artifact: your best defense/counter piece to 40 — your march wins by refusing to die while the damage marches work.',
+ cavalry:'Artifact: your best skill-damage or mobility piece to 40 — burst and speed are your whole identity.'
+};
+var TAL={
+ magic:'War days: the Skills/Magic route — ATK, skill damage, rage — one path to the keystone, every node 5/5 before moving on. Farm days: Peacekeeping (40-CP darklings, bonus loot).',
+ marksman:'War days: the Precision route — ATK, skill damage, rage generation — one path, every node 5/5. Farm days: Peacekeeping.',
+ infantry:'War days: the defense/counter route — survivability first, then counter damage. Farm days: Peacekeeping.',
+ cavalry:'War days: the speed/skill-damage route to its keystone. Farm days: Peacekeeping.'
+};
+var PET_SECOND={magic:'Sapphire Faedrake — its Painbloom line stacks off your Scorch/Freeze', marksman:'Snowpeak Roc', infantry:'Venomous Lizard', cavalry:'Golden Roc or Berserk Faedrake'};
+var FARM_TXT={
+ none:{h:'🌾 Farm empire — start one this week', txt:'Every top player runs them. Make a League of Order character on our server, keep 50k+ capacity of cheap gatherers, level a gathering hero toward 43 (Windfall), park it inside alliance territory (+25% nodes) and ship to your main weekly. Your main then drops economy research and goes full war.'},
+ one:{h:'🌾 Farm empire — sharpen it', txt:'Good — now optimize: gathering hero to 43+ for Windfall, mana nodes first, camp inside our territory (+25%), and time shipments to land just before Strongest Lord gathering/power stages. Then consider farm #2 — double the pipeline for the same daily minutes.'},
+ multi:{h:'🚜 Farm empire — run the fleet', txt:'Rotate gathers so nodes are never idle, stagger shipments into SL stages, and coordinate with officers for battle-stage merit feeding (minimal marches, controlled kills). Bonus: farms are spare Warrant hunters — pet fodder adds up fast.'}
+};
+function routePhase(p){
+  var free=(p.spend==='f2p'||p.spend==='low');
+  var road=free? '🆓 The Free Road':'👑 The Gold Road';
+  var phase, txt;
+  if(p.tier==='t3'){
+    phase='Phase 1 · Foundations';
+    txt='Queues never idle, epic core assembling, '+(free? 'every gem banked for the 2nd builder and the HM8 wall':'Growth Fund + Monthly running and gems climbing to HM8')+'. Your first great gate is T4.';
+  } else if(p.tier==='t4' && p.power!=='over10m'){
+    phase='Phase 2 · The engine';
+    txt='T4 fists, the daily ritual as your income, '+(free? 'the farm economy spinning up':'weekly shop clears and a war chest for event weeks')+', and the legendary project underway. Next gate: the T5 research path.';
+  } else if(p.tier==='t4'){
+    phase='Phase 3 · Mid-season';
+    txt='Serious power still on T4 — close the tier gap: bank T4s, push the T5 path hard, and let every big spend land inside a scoring window.';
+  } else {
+    phase=(p.power==='over10m')? 'Phase 4 · Late season':'Phase 3 · Mid-season';
+    txt='T5 unlocked: your economy is volume + upgrades. Every training stage becomes a 60-points-per-upgrade festival, and your kills bleed enemies hardest.';
+  }
+  return {road:road, phase:phase, txt:txt};
+}
+function planMilestones(p, recs){
+  var free=(p.spend==='f2p'||p.spend==='low');
+  var pet=p.pet||'none', m=[];
+  if(free) m.push('<b>HM8</b> — the second research queue + your daily legendary token faucet.');
+  if(p.tier==='t3') m.push('<b>Unlock T4</b> of your main line — the biggest power jump available to you.');
+  else if(p.tier==='t4') m.push('<b>Open the T5 research path</b> while banking T4s for upgrade festivals.');
+  else m.push('<b>Feed the T4→T5 upgrade economy</b> every training stage (60 pts per upgrade).');
+  m.push('<b>'+recs[0].pr.lead+' to 5-5-5-5 → Awakening</b> — every universal token, zero splitting.');
+  if(pet==='none') m.push('<b>Capture your Sand Lizard</b> and start the alliance build — doctrine in the <a href="#" onclick="showTab(\'pets\');return false;">🐾 Pets tab</a>.');
+  else if(pet==='lizard') m.push('<b>Push the lizard’s build skills to 3★</b> with TaTi’s star method (🐾 Pets tab).');
+  else m.push('<b>Grade-check your current pet</b> against the Sand Lizard doctrine (🐾 Pets tab) — keep it only if the grades earn it.');
+  m.push('<b>One artifact to level 40</b> — Dark Keys daily, trial shops, never split the dust.');
+  return m;
+}
+function renderPlan(){
+  var p=state.profile, recs=recommendPairings(p);
+  var mainType=recs[0].pr.type, farms=p.farms||'none', pet=p.pet||'none';
+  var free=(p.spend==='f2p'||p.spend==='low');
+  var hasTank=(p.heroes||[]).indexOf('Madeline')>=0||(p.heroes||[]).indexOf('Garwood')>=0;
+  var h='';
+  h+='<div class="goodbox"><h4>📜 '+esc(p.name)+'’s Battle Plan</h4><div class="statline">';
+  if(p.faction) h+='<span class="chip">'+esc(p.faction)+'</span>';
+  if(p.power) h+='<span class="chip">Power <b>'+POWERTXT[p.power]+'</b></span>';
+  h+='<span class="chip">Troops <b>'+p.tier.toUpperCase()+'</b></span>';
+  h+='<span class="chip">'+SPENDTXT[p.spend]+'</span>';
+  h+='<span class="chip good">'+(p.heroes.length)+' heroes owned</span>';
+  h+='<span class="chip">Pet <b>'+(pet==='lizard'?'🦎':pet==='other'?'🐉':'—')+'</b></span>';
+  h+='<span class="chip">Farms <b>'+(farms==='multi'?'2+':farms==='one'?'1':'0')+'</b></span></div>';
+  if(p.faction && FACTION_NOTES[p.faction]) h+='<p style="font-size:0.9rem;">'+FACTION_NOTES[p.faction]+'</p>';
+  h+='<div class="btnrow"><button class="btn btn-ghost btn-small" onclick="startWizard()">✏️ Edit answers</button>'+
+     '<button class="btn btn-ghost btn-small" onclick="exportProfile()">💾 Save profile (file)</button>'+
+     '<button class="btn btn-ghost btn-small" onclick="mailProfile()">📧 Send to Nick</button></div></div>';
+
+  var rp=routePhase(p);
+  h+='<div class="card"><h4>🧭 Where you stand — '+rp.road+' · '+rp.phase+'</h4><p>'+rp.txt+'</p>'+
+     '<p style="font-size:0.9rem;">Your full road, phase by phase, lives in the <a href="#" onclick="showTab(\'routes\');return false;">🧭 Routes tab</a>.</p></div>';
+
+  h+='<div class="card"><h4>⚔️ Your marches — build these, in this order</h4>';
+  for(var i=0;i<recs.length;i++){
+    var r=recs[i];
+    h+='<div class="pairing"><div class="pnames">'+(i+1)+'. '+heroAv(r.pr.lead,true)+r.pr.lead+'<span class="plus">+</span>'+heroAv(r.pr.dep,true)+r.pr.dep+
+       ' <span style="font-size:0.72rem; color:var(--frost); font-family:\'Spectral SC\',serif;">'+r.pr.label+'</span></div>'+
+       '<div class="fitnote">'+fitLabel(r)+'</div><p style="margin:0 0 6px;">'+r.pr.why+'</p>'+
+       '<p style="margin:0; font-size:0.9rem; color:var(--parchment-dim);">'+r.pr.build+'</p></div>';
+  }
+  h+='<p style="font-size:0.9rem;"><strong>Token law:</strong> every token and Universal Legendary token goes to march #1’s commander until they hit 5-5-5-5 → Awakening. Deputies get first-skill-only. Spreading tokens is how accounts stay weak.</p></div>';
+
+  h+='<div class="card"><h4>🌳 Talents &amp; 🗡️ artifact — your '+mainType+' march</h4>'+
+     '<p>'+TAL[mainType]+'</p><p>'+ARTI[mainType]+'</p>'+
+     '<p style="font-size:0.9rem;"><strong>Laws:</strong> one route to a keystone, every node 5/5 — and only the commander’s talents apply, so never spend resets on deputies. Dust income: both Dark Keys daily, trial shops, Dark Creatures.</p></div>';
+
+  h+='<div class="card"><h4>🐾 Your pet plan</h4>';
+  if(pet==='none'){
+    h+='<p><strong>Step one: the Sand Lizard.</strong> It’s the alliance standard — a full healer that works on every troop type. Spend every Warrant on lizards until a copy rolls A/S grades on TaTi’s five stats (Intelligence, Luck, Agility, Strength, Spirit), then assemble the 8-skill build: Stone Aura → Advanced Stone Aura → Tranquility → Divine Blessing → Great Care → Outbursts of Rage → Pure Strength → Interruption.</p>';
+  } else if(pet==='lizard'){
+    h+='<p><strong>Keep going.</strong> Double-check your copy’s grades on TaTi’s five stats, finish the 8-skill build, and push the key skills to 3★ with the star method — fodder captures upgraded and released (or fed) in the right order.</p>';
+  } else {
+    h+='<p><strong>Audit it.</strong> The Family standard is the Sand Lizard healing build — if your current pet isn’t clearly out-earning a healer that works in every fight, transition: keep it equipped while your Warrants hunt lizard copies.</p>';
+  }
+  h+='<p><strong>Second pet</strong> (once the lizard serves): <b>'+PET_SECOND[mainType]+'</b> — the march-specific pick for your '+mainType+' main.</p>';
+  if(!free) h+='<p style="font-size:0.9rem;">Spender edge: Regeneration Potions from the weekly HM/VIP clears are your god-roll engine — reroll spares, never the equipped pet.</p>';
+  h+='<p style="font-size:0.9rem;">Full doctrine &amp; TaTi’s methods: <a href="#" onclick="showTab(\'pets\');return false;">🐾 Pets tab</a>.</p></div>';
+
+  var t=TIERS[p.tier];
+  h+='<div class="card"><h4>🏗️ '+t.h+'</h4><p>'+t.txt+'</p><h5>Research order</h5><ol>'+
+     (free? '<li><strong>HM8 first</strong> — second research queue + the daily legendary token; every gem climbs this wall before anything else.</li>'
+          : '<li>Climb the HM ladder early — the second research queue at HM8 pays forever, and each rank fattens your weekly shop.</li>')+
+     '<li><strong>Military Leadership I–II</strong> (+hero EXP from darklings) and <strong>Conscription</strong> (+training speed) — both compound across the whole season.</li>'+
+     '<li><strong>Rush forward, don’t complete:</strong> research just enough per tier to unlock the next; come back for old nodes when income dwarfs their cost.</li>'+
+     '<li>Time every fat research to finish <em>inside</em> a Strongest Lord Power-Up stage.</li></ol></div>';
+
+  h+='<div class="card"><h4>⛩️ Your next gates</h4><ul>';
+  var ms=planMilestones(p, recs);
+  for(var g=0; g<ms.length; g++) h+='<li>'+ms[g]+'</li>';
+  h+='</ul></div>';
+
+  var b=BUDGETS[p.spend];
+  h+='<div class="card"><h4>'+b.t+'</h4><ul>';
+  for(var j=0;j<b.items.length;j++) h+='<li>'+b.items[j]+'</li>';
+  h+='</ul><p style="font-size:0.9rem;">The full '+(free? 'F2P route with phase timing is 🆓 The Free Road':'weekly rhythm — shop clears, bundle timing, war-chesting — is 👑 The Gold Road')+' in the <a href="#" onclick="showTab(\'routes\');return false;">🧭 Routes tab</a>.</p></div>';
+
+  h+='<div class="card"><h4>🐉 Event marching orders</h4><ul>'+
+     '<li><strong>Strongest Lord:</strong> '+(p.activity==='casual'
+        ? 'you can’t sweat all six stages — commit to Training + Gathering (pre-queued batches, gatherers parked overnight) and bank the rest.'
+        : 'work every stage; the six-day playbook in 🐉 Events is your bible for the week. Hoard between events, spend only inside matching stages.')+'</li>'+
+     '<li><strong>Trial shops</strong> (Dragon Trail, Burning, Behemoth): tokens for <b>'+recs[0].pr.lead+'</b> first, Arcane Dust always, speedups only as overflow.</li>'+
+     '<li><strong>Trial of Light:</strong> '+(mainType==='cavalry'? 'take Unstoppable — it’s literally your loadout.'
+        : mainType==='infantry'? 'Steel Battalion — a lossless grind that suits your build.'
+        : 'On Target usually posts the highest kill rate — take it unless you’re dying, then drop to Steel Battalion.')+'</li>'+
+     '<li><strong>Behemoth raids:</strong> '+(hasTank? 'you own a tank commander — bring the tank march when leaders call for tanks, your damage march otherwise.'
+        : 'join with your damage march, full and healed, and follow the tank’s pull.')
+        +(mainType==='magic'? ' Swap the Scorch-trigger artifact out first — behemoths are status-immune.':'')+'</li>'+
+     '<li><strong>Wheel events:</strong> only when the featured legendary is your plan’s target'+(mainType==='marksman'? ' — and Kinnara lives there, so watch for her banner.':'.')+'</li></ul></div>';
+
+  var fm=FARM_TXT[farms];
+  h+='<div class="card"><h4>'+fm.h+'</h4><p>'+fm.txt+'</p></div>';
+
+  var f=FOCUS[p.focus];
+  h+='<div class="card"><h4>'+f.h+'</h4><p>'+f.txt+'</p>'+
+     '<p style="font-size:0.9rem;">Wherever you fight: shields up when offline during kill windows, heal — never retrain, and join a comms hub from the <a href="#" onclick="showTab(\'alliance\');return false;">📯 Alliance board</a> so the horn can reach you.</p></div>';
+
+  var cl=CHECKLISTS[p.activity]||CHECKLISTS.regular;
+  h+='<div class="card"><h4>🕯️ Your daily checklist <span style="font-family:\'Spectral\',serif;font-weight:400;font-size:0.8rem;color:var(--parchment-dim);">(tap to check off — resets each visit)</span></h4><ul class="checklist">';
+  for(var k=0;k<cl.length;k++) h+='<li onclick="this.classList.toggle(\'done\')"><span class="cbox">✔</span><span class="ctext">'+cl[k]+'</span></li>';
+  h+='</ul></div>';
+
+  h+='<div class="card"><h4>🗓️ Your week, shaped</h4><div class="timeline">'+
+   '<div class="day"><div class="day-label">Day 1 <em>Audit &amp; hoard</em></div><ul><li>Set the Honor daily token to your #1 hero; lock in the speedup/CP hoarding rule.</li><li>Check the events tab: what’s scoring this week? Plan spends into windows.</li></ul></div>'+
+   '<div class="day"><div class="day-label">Day 2 <em>Trials day</em></div><ul><li>Push Burning Trials to your wall; clear Behemoth Trials attempts; Dragon Trail 3-star reruns.</li><li>Spend trial shop currency per your routing above.</li></ul></div>'+
+   '<div class="day"><div class="day-label">Day 3 <em>Behemoth day</em></div><ul><li>Join every raid on the board with the requested comp; farm lair guards for Manastones.</li></ul></div>'+
+   '<div class="day"><div class="day-label">Day 4 <em>Economy day</em></div><ul><li>Deep-clean queues, donate tech, ship farm-account resources, bank gathering marches on mana.</li></ul></div>'+
+   '<div class="day"><div class="day-label">Day 5 <em>Event prep</em></div><ul><li>Pre-queue fat training/research batches timed into upcoming scoring stages.</li></ul></div>'+
+   '<div class="day battle"><div class="day-label">Day 6 <em>War readiness</em></div><ul><li>Heal everything, check talents (war build?), shields stocked, comps saved as presets.</li></ul></div>'+
+   '<div class="day"><div class="day-label">Day 7 <em>Review &amp; bank</em></div><ul><li>Count the week’s tokens/dust; re-read your plan; send Nick an updated profile if your roster changed.</li></ul></div>'+
+  '</div></div>';
+
+  if(p.shots.length){
+    h+='<div class="card"><h4>📸 Your screenshots ('+p.shots.length+')</h4><div class="shotgrid">';
+    for(var m=0;m<p.shots.length;m++) h+='<div class="shot"><img src="'+p.shots[m]+'" alt="screenshot"></div>';
+    h+='</div><p style="font-size:0.85rem;color:var(--parchment-dim);">Saved inside your profile file — “Save profile”, then send the file to Nick for a personal review.</p></div>';
+  }
+  if(p.notes) h+='<div class="card"><h4>🗒️ Your notes to the officers</h4><p style="white-space:pre-wrap;">'+esc(p.notes)+'</p></div>';
+
+  h+='<div class="alert"><h4>⚠ The one rule that outranks this whole plan</h4><p>When Strongest Lord is announced, the event playbook (🐉 Events → Strongest Lord) takes over your week: hoard everything, spend only inside matching stages, shield during Battle. Plans are seasonal; that law is forever.</p></div>';
+
+  $('planOut').innerHTML=h; $('planOut').style.display='block';
+}
+
+/* ---------- profile save / load ---------- */
+function downloadFile(name, text, type){
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:type||'application/json'}));
+  a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
+}
+function exportProfile(){
+  if(!state.profile){ toast('Forge a plan first'); return; }
+  downloadFile('warband-profile-'+state.profile.name.replace(/[^a-z0-9]/gi,'_')+'.json',
+    JSON.stringify({codex:'warband-v1', profile:state.profile}, null, 1));
+  toast('💾 Profile saved — keep it, or send it to Nick');
+}
+$('importProfile').addEventListener('change', function(){
+  var f=this.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(ev){
+    try{
+      var d=JSON.parse(ev.target.result);
+      var p=d.profile||d;
+      if(!p||!p.tier){ toast('That file isn’t a codex profile'); return; }
+      state.profile=p; state.shots=(p.shots||[]).slice();
+      renderPlan(); $('wizard').style.display='none'; $('planLock').style.display='none';
+      showTab('plan'); toast('Welcome back, '+p.name+'!');
+    }catch(e){ toast('Couldn’t read that file'); }
+  };
+  r.readAsText(f); this.value='';
+});
+function profileText(){
+  var p=state.profile;
+  return 'WARBAND CODEX PROFILE\nName: '+p.name+'\nFaction: '+(p.faction||'—')+'\nPower: '+(POWERTXT[p.power]||'—')+
+    '\nTroops: '+p.tier.toUpperCase()+'\nSpending: '+SPENDTXT[p.spend]+'\nActivity: '+p.activity+'\nRole: '+p.focus+
+    '\nMain-type wish: '+p.pref+'\nFarms: '+(p.farms||'none')+'\nPet: '+(p.pet||'none')+'\nHeroes: '+(p.heroes.join(', ')||'—')+'\nNotes: '+(p.notes||'—')+
+    '\nScreenshots: '+p.shots.length+' (in profile file)';
+}
+function mailProfile(){
+  if(!state.profile){ toast('Forge a plan first'); return; }
+  var body=profileText()+'\n\n(Tip: also attach my exported profile .json for the screenshots.)';
+  location.href='mailto:nick.l1904@outlook.com?subject='+encodeURIComponent('Warband Codex profile — '+state.profile.name)+
+    '&body='+encodeURIComponent(body);
+}
+
+/* ---------- gift codes ---------- */
+function copyCode(el){
+  var c=el.textContent.trim();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(c).then(function(){ toast('📋 '+c+' copied — redeem in Settings → Gift Code'); },function(){ fallbackCopy(c); });
+  } else fallbackCopy(c);
+}
+
+/* ---------- contributions ---------- */
+function addSuggestion(){
+  var txt=$('c_text').value.trim();
+  if(!txt){ toast('Write something first, scholar'); return; }
+  if(LIVE.ready){ submitLiveTip(txt); return; }
+  state.suggestions.push({
+    name: $('c_name').value.trim()||'Anonymous Knight',
+    section: $('c_section').value, text: txt,
+    shots: state.cShots.slice(), when: new Date().toISOString().slice(0,16).replace('T',' ')
+  });
+  $('c_text').value=''; state.cShots.length=0; renderShots('c_shotgrid', state.cShots);
+  renderSuggestions(); toast('✍️ Added — now send it to Nick below');
+}
+function renderSuggestions(){
+  var L=state.suggestions, box=$('sugList');
+  $('sugCount').textContent='('+L.length+')';
+  if(!L.length){ box.innerHTML='<p style="font-style:italic; color:var(--parchment-dim);">Nothing yet. Be the first name engraved in the next edition.</p>'; return; }
+  var h='';
+  for(var i=0;i<L.length;i++){
+    var s=L[i];
+    h+='<div class="suggestion"><div class="meta">'+esc(s.section)+' · by '+esc(s.name)+' · '+s.when+(s.shots.length?' · 📸'+s.shots.length:'')+'</div><p>'+esc(s.text)+'</p></div>';
+  }
+  box.innerHTML=h;
+}
+function suggestionsText(){
+  var out='WARBAND CODEX — CONTRIBUTIONS ('+state.suggestions.length+')\n\n';
+  for(var i=0;i<state.suggestions.length;i++){
+    var s=state.suggestions[i];
+    out+='['+s.section+'] by '+s.name+' ('+s.when+')\n'+s.text+'\n'+(s.shots.length? '(+'+s.shots.length+' screenshots in the downloaded file)\n':'')+'\n';
+  }
+  return out;
+}
+function copySuggestions(){
+  if(!state.suggestions.length){ toast('Nothing to copy yet'); return; }
+  var t=suggestionsText();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){ toast('📋 Copied — paste it to Nick'); },function(){ fallbackCopy(t); });
+  } else fallbackCopy(t);
+}
+function fallbackCopy(t){
+  var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta);
+  ta.select(); try{ document.execCommand('copy'); toast('📋 Copied'); }catch(e){ toast('Copy failed — use Download instead'); }
+  ta.remove();
+}
+function mailSuggestions(){
+  if(!state.suggestions.length){ toast('Nothing to send yet'); return; }
+  location.href='mailto:nick.l1904@outlook.com?subject='+encodeURIComponent('Warband Codex contribution')+
+    '&body='+encodeURIComponent(suggestionsText()+'\n(Screenshots travel in the downloaded .json file.)');
+}
+function downloadSuggestions(){
+  if(!state.suggestions.length){ toast('Nothing to download yet'); return; }
+  downloadFile('warband-contributions.json', JSON.stringify({codex:'warband-v1', suggestions:state.suggestions}, null, 1));
+  toast('💾 Downloaded — send the file to Nick');
+}
+
+/* ---------- decorate the meta pairings table with portraits ---------- */
+(function decoratePairTable(){
+  var t=$('pairtable'); if(!t) return;
+  t.querySelectorAll('td b').forEach(function(b){
+    var names=b.textContent.split('+').map(function(s){ return s.trim(); });
+    if(names.length<2 || !names.every(function(n){ return HERO_RARITY[n]; })) return;
+    b.innerHTML=names.map(function(n){ return heroAv(n)+esc(n); }).join(' <span style="color:var(--parchment-dim); font-weight:400;">+</span> ');
+  });
+})();
+
+/* ---------- mobile table labels (stacked-card view) ---------- */
+(function labelTables(){
+  document.querySelectorAll('table.codex').forEach(function(t){
+    var ths=Array.prototype.map.call(t.querySelectorAll('tr:first-child th'), function(th){ return th.textContent.trim(); });
+    if(!ths.length) return;
+    var rows=t.querySelectorAll('tr');
+    for(var ri=1; ri<rows.length; ri++){
+      var cells=rows[ri].children;
+      for(var ci=0; ci<cells.length; ci++){
+        if(ths[ci]) cells[ci].setAttribute('data-th', ths[ci]);
+      }
+    }
+  });
+})();
+
+/* ---------- search ---------- */
+var searchIndex=[];
+(function buildIndex(){
+  var tabNames={home:'🏰 Hall',plan:'📜 My Plan',events:'🐉 Events',heroes:'⚔️ Heroes',pets:'🐾 Pets',daily:'🕯️ Daily',growth:'🌿 Growth',routes:'🧭 Routes',war:'🛡️ War Room',alliance:'📯 Alliance',contribute:'✍️ Contribute'};
+  document.querySelectorAll('section.tab').forEach(function(sec){
+    var tab=sec.id.replace('tab-','');
+    sec.querySelectorAll('.card[data-s], details.acc[data-s]').forEach(function(el){
+      var titleEl=el.querySelector('h4, summary');
+      var title=titleEl? titleEl.textContent.replace(/▶/,'').trim() : 'Untitled';
+      searchIndex.push({el:el, tab:tab, tabLabel:tabNames[tab]||tab, title:title,
+        text:(el.getAttribute('data-s')+' '+el.textContent).toLowerCase()});
+    });
+  });
+})();
+$('searchbox').addEventListener('input', function(){
+  var q=this.value.trim().toLowerCase(), box=$('searchResults');
+  if(q.length<2){ box.style.display='none'; return; }
+  var terms=q.split(/\s+/), hits=[];
+  for(var i=0;i<searchIndex.length&&hits.length<12;i++){
+    var it=searchIndex[i], ok=true;
+    for(var j=0;j<terms.length;j++) if(it.text.indexOf(terms[j])<0){ ok=false; break; }
+    if(ok) hits.push(it);
+  }
+  var h='';
+  if(!hits.length) h='<div class="none">No scrolls match “'+esc(q)+'” — try another word, or ask in Contribute.</div>';
+  for(var k=0;k<hits.length;k++) h+='<div class="sr" data-i="'+searchIndex.indexOf(hits[k])+'"><b>'+esc(hits[k].title.slice(0,70))+'</b><span>'+hits[k].tabLabel+'</span></div>';
+  box.innerHTML=h; box.style.display='block';
+  box.querySelectorAll('.sr').forEach(function(r){
+    r.addEventListener('click', function(){
+      var it=searchIndex[parseInt(r.getAttribute('data-i'),10)];
+      box.style.display='none'; $('searchbox').value='';
+      showTab(it.tab);
+      if(it.el.tagName==='DETAILS') it.el.open=true;
+      setTimeout(function(){
+        it.el.scrollIntoView({behavior:'smooth', block:'center'});
+        it.el.classList.remove('flash'); void it.el.offsetWidth; it.el.classList.add('flash');
+      },150);
+    });
+  });
+});
+document.addEventListener('click', function(e){
+  if(!e.target.closest('.searchwrap')) $('searchResults').style.display='none';
+});
+
+/* ================= LIVE BOARD (Firebase, moderated) ================= */
+var CODEX_VERSION='v2.0';
+var LIVE={ready:false, db:null, auth:null, tips:[]};
+function freshLoad(){ location.href=location.pathname+'?v='+Date.now(); }
+var SECTION_TARGETS={
+  'Burning Trials':'acc-burning-trials','Behemoth Trials':'acc-behemoth-trials',
+  'Behemoth Raids':'acc-behemoth-raids','Dragon Trail':'acc-dragon-trail',
+  'Trial of Light':'acc-trial-of-light','Strongest Lord':'acc-strongest-lord',
+  'Recurring events':'acc-recurring','Heroes & pairings':'tab-heroes',
+  'War pets':'tab-pets','F2P / spender routes':'tab-routes',
+  'Daily ritual':'tab-daily','Growth & spending':'tab-growth','War Room / doctrine':'tab-war',
+  'Alliance board':'tab-alliance'
+};
+var SECTION_LIST=Object.keys(SECTION_TARGETS).concat(['Something new — add a section']);
+function loadScript(src){
+  return new Promise(function(res,rej){
+    var s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej;
+    document.head.appendChild(s);
+  });
+}
+function initLive(){
+  if(!FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.projectId) return; // offline edition
+  var v='10.14.1', base='https://www.gstatic.com/firebasejs/'+v+'/';
+  loadScript(base+'firebase-app-compat.js')
+  .then(function(){ return loadScript(base+'firebase-firestore-compat.js'); })
+  .then(function(){ return loadScript(base+'firebase-auth-compat.js'); })
+  .then(function(){
+    firebase.initializeApp(FIREBASE_CONFIG);
+    LIVE.db=firebase.firestore(); LIVE.auth=firebase.auth(); LIVE.ready=true;
+    $('liveBoardCard').style.display='block';
+    $('offlineOutbox').style.display='none';
+    LIVE.auth.onAuthStateChanged(function(u){
+      $('offLogin').style.display=u?'none':'block';
+      $('offPanel').style.display=u?'block':'none';
+      if(u){ $('offWho').textContent=u.email; loadPending(); maybeStampVersion(); loadDecreeEditor(); }
+    });
+    var filt=$('liveFilter');
+    SECTION_LIST.forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=k; filt.appendChild(o); });
+    filt.addEventListener('change', renderLiveBoard);
+    loadApproved();
+    loadBoardExtras();
+  })
+  .catch(function(){ toast('Live board unreachable — offline mode'); });
+}
+/* ---------- decree banner & version check ---------- */
+function loadBoardExtras(){
+  LIVE.db.collection('board').doc('announcement').get().then(function(d){
+    var bar=$('decreeBar');
+    if(!d.exists){ bar.style.display='none'; return; }
+    var a=d.data();
+    if(a && a.active && a.text){
+      bar.innerHTML='<span class="dk">📯 Decree of the week'+(a.by? ' · posted by '+esc(a.by):'')+
+        (a.when&&a.when.toDate? ' · '+a.when.toDate().toISOString().slice(0,10):'')+'</span>'+
+        linkify(esc(a.text));
+      bar.style.display='block';
+    } else bar.style.display='none';
+  }).catch(function(){});
+  LIVE.db.collection('board').doc('meta').get().then(function(d){
+    if(!d.exists) return;
+    var latest=parseFloat(String(d.data().version||'').replace(/^v/,''));
+    var mine=parseFloat(CODEX_VERSION.replace(/^v/,''));
+    if(latest && mine && latest>mine) $('updateBar').style.display='block';
+  }).catch(function(){});
+}
+function maybeStampVersion(){
+  LIVE.db.collection('board').doc('meta').get().then(function(d){
+    var cur=d.exists? parseFloat(String(d.data().version||'').replace(/^v/,'')) : 0;
+    var mine=parseFloat(CODEX_VERSION.replace(/^v/,''));
+    if(mine>cur) LIVE.db.collection('board').doc('meta').set({version:'v'+mine});
+  }).catch(function(){});
+}
+function loadDecreeEditor(){
+  LIVE.db.collection('board').doc('announcement').get().then(function(d){
+    if(d.exists && d.data().active) $('decreeText').value=d.data().text||'';
+  }).catch(function(){});
+}
+function postDecree(){
+  if(!LIVE.ready){ toast('Live board not connected'); return; }
+  var t=tidyTip($('decreeText').value);
+  if(!t){ toast('Write the decree first'); return; }
+  var by=(LIVE.auth.currentUser&&LIVE.auth.currentUser.email||'officer').split('@')[0];
+  LIVE.db.collection('board').doc('announcement').set({
+    text:t, by:by, active:true, when:firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function(){ toast('📯 Decree posted — live for every member'); loadBoardExtras(); })
+  .catch(function(){ toast('Post failed — check connection'); });
+}
+function clearDecree(){
+  if(!LIVE.ready){ toast('Live board not connected'); return; }
+  LIVE.db.collection('board').doc('announcement').set({active:false},{merge:true})
+  .then(function(){ toast('Decree taken down'); $('decreeBar').style.display='none'; $('decreeText').value=''; })
+  .catch(function(){ toast('Failed — check connection'); });
+}
+function tipTime(t){ try{ return t&&t.toDate? t.toDate().getTime():0; }catch(e){ return 0; } }
+function loadApproved(){
+  LIVE.db.collection('tips').where('approved','==',true).limit(300).get()
+  .then(function(qs){
+    LIVE.tips=[];
+    qs.forEach(function(d){ var x=d.data(); x._id=d.id; LIVE.tips.push(x); });
+    LIVE.tips.sort(function(a,b){ return tipTime(b.when)-tipTime(a.when); });
+    renderLiveBoard(); injectFieldNotes();
+  })
+  .catch(function(){ $('liveList').innerHTML='<p style="font-style:italic;color:var(--parchment-dim);">Couldn’t reach the board — check your connection and reopen the page.</p>'; });
+}
+function linkify(s){ /* input must already be esc()'d */
+  return s.replace(/(https?:\/\/[^\s<]+)/g, function(u){
+    var clean=u.replace(/[),.;:!?]+$/,''), trail=u.slice(clean.length);
+    return '<a href="'+clean+'" target="_blank" rel="noopener">'+clean+'</a>'+trail;
+  });
+}
+function tidyTip(t){ /* conservative auto-clean: whitespace + first capital */
+  t=String(t||'').replace(/\r/g,'').trim();
+  t=t.replace(/[ \t]{2,}/g,' ').replace(/[ \t]*\n[ \t]*/g,'\n').replace(/\n{3,}/g,'\n\n');
+  if(t) t=t.charAt(0).toUpperCase()+t.slice(1);
+  return t;
+}
+function tipHTML(x){
+  var h='<div class="fn-item"><span class="fn-by">'+esc(x.name||'Anonymous Knight')+'</span>'+
+    ' <span style="font-size:0.72rem;color:var(--parchment-dim);">· '+esc(x.section||'')+
+    (x.when&&x.when.toDate? ' · '+x.when.toDate().toISOString().slice(0,10):'')+'</span>'+
+    '<p>'+linkify(esc(x.text||''))+'</p>';
+  if(x.shots&&x.shots.length){
+    h+='<div class="fn-shots">';
+    for(var i=0;i<x.shots.length;i++) h+='<img src="'+x.shots[i]+'" alt="tip screenshot" onclick="showBig(this.src)">';
+    h+='</div>';
+  }
+  return h+'</div>';
+}
+function pendingHTML(x){
+  var opts='';
+  SECTION_LIST.forEach(function(s){ opts+='<option'+(s===x.section?' selected':'')+'>'+esc(s)+'</option>'; });
+  var h='<div class="fn-item"><span class="fn-by">'+esc(x.name||'Anonymous Knight')+'</span>'+
+    ' <span style="font-size:0.72rem;color:var(--parchment-dim);">submitted for: '+esc(x.section||'—')+
+    (x.when&&x.when.toDate? ' · '+x.when.toDate().toISOString().slice(0,10):'')+'</span>'+
+    '<label class="f">Sort under</label><select id="ps-'+x._id+'">'+opts+'</select>'+
+    '<label class="f">Tip text — polish freely, your edit is what gets published</label>'+
+    '<textarea id="pt-'+x._id+'">'+esc(x.text||'')+'</textarea>';
+  if(x.shots&&x.shots.length){
+    h+='<div class="fn-shots">';
+    for(var i=0;i<x.shots.length;i++) h+='<img src="'+x.shots[i]+'" alt="tip screenshot" onclick="showBig(this.src)">';
+    h+='</div>';
+  }
+  h+='<div class="btnrow" style="margin-top:8px;">'+
+    '<button class="btn btn-gold btn-small" onclick="approveTip(\''+x._id+'\')">✔ Publish</button>'+
+    '<button class="btn btn-ghost btn-small" onclick="rejectTip(\''+x._id+'\')">✕ Reject</button></div>';
+  return h+'</div>';
+}
+function renderLiveBoard(){
+  var f=$('liveFilter').value, list=LIVE.tips.filter(function(x){ return !f||x.section===f; });
+  $('liveCount').textContent='('+LIVE.tips.length+' approved)';
+  if(!list.length){
+    $('liveList').innerHTML='<p style="font-style:italic;color:var(--parchment-dim);">No approved tips here yet — write the first one above.</p>';
+    return;
+  }
+  var groups={}, order=SECTION_LIST.concat(['Other scrolls']);
+  list.forEach(function(x){
+    var k=SECTION_LIST.indexOf(x.section)>=0? x.section : 'Other scrolls';
+    (groups[k]=groups[k]||[]).push(x);
+  });
+  var h='';
+  order.forEach(function(k){
+    if(!groups[k]) return;
+    h+='<div class="fn-head" style="margin-top:16px;">'+esc(k)+
+       (SECTION_TARGETS[k]? ' — <a href="#" class="jumpsec" data-sec="'+esc(k)+'">view in guide ↗</a>':'')+'</div>'+
+       groups[k].map(function(x){return tipHTML(x);}).join('');
+  });
+  $('liveList').innerHTML=h;
+}
+function jumpToSection(sec){
+  var id=SECTION_TARGETS[sec]; var el=id? $(id):null; if(!el) return;
+  var host=el.tagName==='SECTION'? el : el.closest('section.tab');
+  if(host) showTab(host.id.replace('tab-',''));
+  if(el.tagName==='DETAILS') el.open=true;
+  setTimeout(function(){
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  },150);
+}
+$('liveList').addEventListener('click', function(e){
+  var a=e.target.closest('.jumpsec');
+  if(a){ e.preventDefault(); jumpToSection(a.getAttribute('data-sec')); }
+});
+function injectFieldNotes(){
+  Object.keys(SECTION_TARGETS).forEach(function(sec){
+    var tgt=$(SECTION_TARGETS[sec]); if(!tgt) return;
+    var tips=LIVE.tips.filter(function(x){ return x.section===sec; });
+    var holder=$('fn-'+SECTION_TARGETS[sec]);
+    if(!tips.length){ if(holder) holder.remove(); return; }
+    if(!holder){
+      holder=document.createElement('div'); holder.className='fieldnotes'; holder.id='fn-'+SECTION_TARGETS[sec];
+      if(tgt.tagName==='DETAILS') tgt.querySelector('.accbody').appendChild(holder);
+      else tgt.appendChild(holder);
+    }
+    holder.innerHTML='<div class="fn-head">🛡️ Knights’ field notes — from our own veterans</div>'+
+      tips.slice(0,12).map(function(x){return tipHTML(x);}).join('');
+  });
+}
+function submitLiveTip(txt){
+  var doc={
+    name: $('c_name').value.trim()||'Anonymous Knight',
+    section: $('c_section').value, text: txt,
+    shots: state.cShots.slice(0,3), approved:false,
+    when: firebase.firestore.FieldValue.serverTimestamp(), edition:'v2'
+  };
+  if(JSON.stringify(doc).length>900000){ toast('Screenshots too heavy — remove one and retry'); return; }
+  LIVE.db.collection('tips').add(doc).then(function(){
+    $('c_text').value=''; state.cShots.length=0; renderShots('c_shotgrid', state.cShots);
+    toast('🕊️ Sent! It appears for everyone once an officer approves it.');
+  }).catch(function(){ toast('Couldn’t send — check connection and try again'); });
+}
+function officerLogin(){
+  if(!LIVE.ready){ toast('Live board not connected in this edition'); return; }
+  LIVE.auth.signInWithEmailAndPassword($('offEmail').value.trim(), $('offPass').value)
+  .then(function(){ toast('Welcome, officer'); })
+  .catch(function(){ toast('Sign-in failed — wrong email or password'); });
+}
+function officerLogout(){ LIVE.auth.signOut(); toast('Signed out'); }
+function loadPending(){
+  LIVE.db.collection('tips').where('approved','==',false).limit(100).get()
+  .then(function(qs){
+    var arr=[]; qs.forEach(function(d){ var x=d.data(); x._id=d.id; arr.push(x); });
+    arr.sort(function(a,b){ return tipTime(a.when)-tipTime(b.when); });
+    $('pendCount').textContent='('+arr.length+')';
+    $('pendingList').innerHTML=arr.length? arr.map(function(x){return '<div class="pend">'+pendingHTML(x)+'</div>';}).join('')
+      : '<p style="font-style:italic;color:var(--parchment-dim);">Nothing pending. The realm is at peace.</p>';
+  })
+  .catch(function(){ toast('Couldn’t load the pending queue'); });
+}
+function approveTip(id){
+  var sel=$('ps-'+id), ta=$('pt-'+id);
+  var upd={approved:true};
+  if(sel) upd.section=sel.value;
+  if(ta){
+    upd.text=tidyTip(ta.value);
+    if(!upd.text){ toast('Tip text is empty — write something or reject it'); return; }
+  }
+  LIVE.db.collection('tips').doc(id).update(upd)
+  .then(function(){ toast('✔ Engraved into the codex, sorted under “'+(upd.section||'its section')+'”'); loadPending(); loadApproved(); })
+  .catch(function(){ toast('Approve failed'); });
+}
+function rejectTip(id){
+  if(!confirm('Reject and delete this tip?')) return;
+  LIVE.db.collection('tips').doc(id).delete()
+  .then(function(){ toast('Rejected'); loadPending(); })
+  .catch(function(){ toast('Reject failed'); });
+}
+function showBig(src){
+  var o=document.createElement('div');
+  o.style.cssText='position:fixed;inset:0;background:rgba(21,10,14,0.93);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out;';
+  o.innerHTML='<img src="'+src+'" style="max-width:100%;max-height:100%;border-radius:10px;border:1px solid var(--gold);">';
+  o.addEventListener('click', function(){ o.remove(); });
+  document.body.appendChild(o);
+}
+initLive();
+</script>
+</body>
+</html>
